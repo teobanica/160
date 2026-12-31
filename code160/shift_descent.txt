@@ -1,0 +1,2 @@
+orders of q and numbers of conics tested: {3: 10, 5: 8, 7: 12, 9: 6} all descended to F_p, equation and M_l(F_p) verified
+common orbit length and number of discriminant fibers: {1: 172, 3: 168, 5: 160, 7: 288, 9: 72}

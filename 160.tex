@@ -1,0 +1,1435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{2em}
+\renewcommand{\arraystretch}{1.15}
+\postdisplaypenalty=10000
+\predisplaypenalty=10000
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=black,
+    urlcolor=urlgreen,
+    bookmarksnumbered=true,
+    pdflang=en,
+    pdftitle={Arithmetic easiness III: the Hasse principle for free quadrics},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\title{Arithmetic easiness\\III: the Hasse principle for free quadrics}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\linespread{1.039}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove the Hasse principle in every matrix size for free quadrics over global fields, also for symmetric matrices. For nondegenerate free conics in characteristic different from $2$, rotation of noncrossing pairings detects the first odd size when scalar points are absent. The quantum group and the places admitting scalar points determine such a conic up to linear equivalence. For systems on $2$ generators we determine the quartic obstruction.
+\end{abstract}
+
+\begin{figure}[!b]
+\footnotesize
+\raggedright
+\rule{.28\textwidth}{.4pt}\par
+\vspace{2pt}
+\textit{2020 Mathematics Subject Classification.} 11E04 (11R52, 16G30, 16S35, 16T05).\\
+\textit{Key words.} Free quadric, quantum symmetry, noncrossing pairing, Hasse principle, matricial point.
+\end{figure}
+
+\begingroup
+\color{linkred}
+\hypersetup{linkcolor=linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Consider the free conics $-x^2-3y^2=1$ and $-x^2-3y^2-[x,y]=1$. They have the same scalar points over every field. Over $\mathbb Q$ the first has matricial points in all even sizes and no others. The second has points in every size $n\ge2$. What does the commutator change?
+
+Here is a point of size $3$ on the second conic. We have
+$$
+-X^2-3Y^2-[X,Y]=I_3,\qquad
+X=\begin{pmatrix}0&0&-3/4\\0&0&-1/4\\1&0&0\end{pmatrix},
+\quad Y=\begin{pmatrix}0&0&1/4\\0&0&-1/4\\0&1&0\end{pmatrix}
+$$
+where $[X,Y]=XY-YX$. The conic has no real scalar point, and yet these $2$ rational matrices generate $M_3(\mathbb Q)$. Can we predict the possible sizes without having to find the matrices?
+
+Question 8.5 of~\cite{OB} concerns matricial points of free conics over number fields and their completions. Suppose that a free quadric $X_f$ over a global field $F$ has a point of size $n$ over each $F_v$. The points at the various places need have nothing to do with one another. Is there a point of size $n$ over $F$? We prove that the answer is yes, in every characteristic. Already for $2$ equations in $2$ variables the answer can change.
+
+By a matricial point of $X_f$ we mean a unital representation of its coordinate algebra in $M_n(F)$. We impose no involution except in the symmetric variant. In our example, taking traces rules out real symmetric solutions of any size. The self-adjoint problem in~\cite{fba} is thus quite different.
+
+What distinguishes our $2$ conics is the parameter $q$ of the quantum symmetry group $G^+(f)$ in~\cite{OB}. Indeed, take $s^2=-3$, $U=X+sY$ and $V=X-sY$. Our equations become
+$$VU-qUV=(q-1)I$$
+with $q=-1$ for the first conic and $q=(1-s)/(1+s)$ for the second. The latter is a primitive cube root of unity. This is where size $3$ comes from.
+
+Bavula~\cite{Bav} classifies the simple modules of the split quantum Weyl algebra at roots of unity over fields containing $q$. For its center and Azumaya locus see Backelin~\cite{Back} and Cooney, Ganev and Jordan~\cite{CGJ}. In our problem $U,V$ may only be defined over a quadratic extension, with Galois conjugation interchanging them. We study the resulting sizes and fibers over the center, giving elementary proofs of the split calculations we need.
+
+Let $F$ be any field and let
+$$f\in F\langle x_1,\ldots,x_N\rangle,\qquad \deg f\le2$$
+We write $X_f$ for the free quadric defined by $f=0$. We denote by
+$$D_F(f)=\{n\ge1\mid f(T_1,\ldots,T_N)=0\text{ for some }T_1,\ldots,T_N\in M_n(F)\}$$
+the set of sizes of the matricial points of $X_f$. Constants act as scalar matrices. Take $N=2$ and suppose that $2\ne0$ in $F$. A linear change of variables and a translation put a relation with nonsingular symmetric quadratic part in the form
+$$aX^2+bY^2+\kappa[X,Y]=hI_n,\qquad ab\ne0$$
+We use $f$ for the left side minus the right side of such a relation. For $ab+\kappa^2\ne0$, choose $s$ in a separable closure with $s^2=-b/a$ and set
+$$L=F(s),\qquad c=h/a,\qquad q=\frac{\kappa-as}{\kappa+as}$$
+The other choice of $s$ inverts $q$. Write $\ell$ for its multiplicative order, allowing $\ell=\infty$. We write $\mathbb N=\{1,2,\ldots\}$ and $\mathbb N_0=\{0,1,\ldots\}$.
+
+{\samepage
+\begin{introtheorem}[The odd-size exception]\label{thm:A}
+For the equation $aX^2+bY^2+\kappa[X,Y]=hI_n$ over $F$ with $2\ne0$ and $ab(ab+\kappa^2)h\ne0$, the set of sizes is
+$$
+D_F(f)=
+\begin{cases}
+\mathbb N & \text{if }ax^2+by^2=h\text{ has a point over }F,\\
+(2\mathbb N_0+\ell\mathbb N_0)-\{0\}
+& \text{otherwise, if }\ell\text{ is finite and odd},\\
+2\mathbb N & \text{otherwise}
+\end{cases}
+$$
+For finite odd $\ell$ a point in size $\ell$ can be chosen absolutely irreducible, with both $X+sY$ and $X-sY$ nilpotent.
+\end{introtheorem}
+\par}
+
+We can also read the odd sizes directly from the noncrossing pairings of~\cite{BS}. For the conic of Theorem~\ref{thm:A} put
+$$E=\begin{pmatrix}a&\kappa\\-\kappa&b\end{pmatrix},\qquad \delta=Tr(E^{-1}E^t)$$
+A closed string for the quantum group preserving $E$ has value $\delta$. Draw the pairings $\pi\in NC_2(2k)$ on a circle. Superimposing $\pi$ and $\nu$ gives $|\pi\vee\nu|$ loops, counting a common pair as one loop. Consider the Gram matrix
+$$G_k(\delta)=\left(\delta^{|\pi\vee\nu|}\right)_{\pi,\nu\in NC_2(2k)}$$
+and let $\rho$ rotate all $2k$ endpoints by one step. The rotation eigenvalue of the first negligible Jones-Wenzl projector is known from the work of Elias~\cite{Elias}. Here it gives an arithmetic test for odd sizes.
+
+{\samepage
+\begin{introtheorem}[Rotation and odd sizes]\label{thm:rotate}
+Under the assumptions of Theorem~\ref{thm:A}, suppose there is no scalar point. If all the Gram matrices are invertible, only even sizes occur. Otherwise let $k$ be the first index with $G_k(\delta)$ singular. Its kernel is a line. An odd size occurs exactly when $\rho$ acts on this line by $-1$, and the least odd size is then $k+1$.
+\end{introtheorem}
+\par}
+
+For instance, take $-X^2-3Y^2+\kappa[X,Y]=I$ over $\mathbb Q$. At $\kappa=-1$ and $\kappa=-3$ we get respectively
+$$
+\begin{tikzpicture}[baseline=-.55ex,scale=.65]
+\foreach \x in {0,3.8}{
+  \draw[gray] (\x,0) circle (.94);
+  \foreach \a in {45,135,225,315} \fill (\x,0) +(\a:.94) circle (2pt);
+}
+\foreach \y in {-.665,.665} \draw[linkred,very thick] (-.665,\y) to (.665,\y);
+\foreach \x in {3.135,4.465} \draw[citeblue,very thick] (\x,-.665) to (\x,.665);
+\draw[-{Stealth},thick] (1.22,0) to node[above] {$\rho$} (2.58,0);
+\end{tikzpicture}
+\qquad G_2(1)=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad G_2(-1)=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+$$
+Rotation exchanges the $2$ pairings. Their difference spans the first kernel and their sum spans the second. Thus the first conic admits size $3$ and the second admits no odd size. In fact their Gram ranks agree in every degree.
+
+The loop cannot see the level $h$. Over a global field of characteristic different from $2$, for the conics of Theorem~\ref{thm:A} we can recover the equation at level $1$ up to a linear change of variables from $G^+(f)$ and the set of places with a scalar point. When $\kappa\ne0$, even the single number $\delta$ suffices in place of the quantum group.
+
+The size formula survives in characteristic $2$ when the scalar polar form is nonzero and the translated equation in separable coordinates has nonzero level and nonzero coefficients of both mixed products. What about an arbitrary quadratic equation, even one whose scalar part degenerates?
+
+{\samepage
+\begin{introtheorem}[Fixed-size Hasse principle]\label{thm:B}
+Let $F$ be a global field. For any free quadric $X_f$ with $f\in F\langle x_1,\ldots,x_N\rangle$ of degree at most $2$, we have
+$$D_F(f)=\bigcap_v D_{F_v}(f)$$
+where $v$ runs over all places, including the archimedean ones.
+\end{introtheorem}
+\par}
+
+The same Hasse principle holds for transpose-symmetric matrices in every characteristic. The key construction for symmetric points takes place in size $3$.
+
+In characteristic different from $2$ the commutators must cancel separately. We construct square roots on $2$ intersecting planes with a common metric, then use a radical direction to cancel the remaining skew part. In characteristic $2$ we prescribe row sums and use a cyclic symmetric matrix to correct an alternating error. Even in small examples the sizes depend on the number of variables. Over $\mathbb Q$, $X^2=3I$ requires a multiple of $4$ for symmetric matrices, whereas $X^2+Y^2=3I$ admits all even sizes.
+
+For unrestricted matrices, if the scalar quadratic form is anisotropic in at least $3$ variables and its polar form is nonzero, every size $n\ge2$ occurs. The commutator coefficients can be arbitrary.
+
+Let us return to conics. In characteristic different from $2$ we call the case of Theorem~\ref{thm:A} the \emph{separable conic case}. In characteristic $2$ we use the same terminology when the translated equation has the form
+$$AVU+A^\prime UV=h^\prime I_n,\qquad AA^\prime h^\prime(A+A^\prime)\ne0$$
+Here $U=X+sY$ and $V=X+s^\prime Y$, with $s,s^\prime$ distinct and either both in $F$ or conjugate over $F$. Put
+$$L=F(s),\qquad q=-\frac{A^\prime}{A},\qquad c=\frac{h^\prime}{A+A^\prime}$$
+In characteristic different from $2$ we use $s^\prime=-s$ and the earlier values of $L,q,c$. In both cases the equation becomes
+$$VU-qUV=c(1-q)I_n$$
+When $q$ has finite order $\ell$, the powers $U^\ell,V^\ell$ are central. We prescribe their values by imposing
+$$U^\ell=uI_n,\qquad V^\ell=vI_n$$
+Here $u,v\in L$ are arbitrary when $s\in F$. Otherwise $v=\sigma(u)$ where $\sigma$ is the nontrivial element of $Gal(L/F)$. These data descend to $F$.
+
+Denote the resulting set of sizes by $D_F(f;u,v)$. At a completion we impose the same equations by scalar extension, including when $L\otimes_F F_w$ splits.
+
+{\samepage
+\begin{introtheorem}[Prescribed central powers]\label{thm:C}
+Assume the separable conic case with $\ell<\infty$, and impose $U^\ell=uI_n$, $V^\ell=vI_n$. There is an integer $m$ with
+$$
+D_F(f;u,v)=m\mathbb N,\qquad
+m=
+\begin{cases}
+\ell\operatorname{ind}(B_{u,v}) & uv\ne c^\ell,\\
+|H_{u,v}| & uv=c^\ell
+\end{cases}
+$$
+Here $B_{u,v}$ is the $F$-algebra of the fiber, central simple of degree $\ell$ in the first case. In the second case $H_{u,v}$ is the cyclic Galois image on the $\ell$ geometric scalar solutions. The sets of sizes satisfy
+$$D_F(f;u,v)=\bigcap_w D_{F_w}(f;u,v)$$
+over every global field $F$.
+\end{introtheorem}
+\par}
+
+What if we replace $M_n(F)$ by a central simple algebra $A$ of degree $n$? A point of $X_f$ in $A$ is a unital map
+$$F\langle x_1,\ldots,x_N\rangle/(f)\to A$$
+of $F$-algebras. Over a splitting field we are back to ordinary matrices. Over $F$ the index of $A$ can change the answer.
+
+{\samepage
+\begin{introtheorem}[Central simple targets]\label{thm:D}
+Assume the separable conic case. Let $A=M_k(D)$ be central simple over $F$, with $D$ a division algebra of degree $d$ and $n=kd$.
+\begin{enumerate}
+\item If $d$ is odd and $\gcd(d,\ell)=1$ whenever $\ell$ is finite, then $A$ admits a solution precisely when $k\in D_F(f)$.
+\item If $F$ is global and $n$ even, $A$ always admits a commuting solution.
+\item Let $F$ be global and $n$ odd. Suppose there is no scalar solution. Infinite or even $\ell$ precludes a solution in $A$ and at any place with the scalar obstruction. For finite odd $\ell$, let $S$ be the nonempty set of places with no scalar solution. The $2$ tests are
+$$
+\begin{aligned}
+\text{solubility in }A &\iff n\ge\operatorname{lcm}(\ell,d),\\
+\text{solubility in all }A\otimes_F F_w &\iff n\ge\max_{w\in S}\operatorname{lcm}(\ell,d_w)
+\end{aligned}
+$$
+where $d_w=\operatorname{ind}(A\otimes_F F_w)$ is the local index.
+\end{enumerate}
+\end{introtheorem}
+\par}
+
+The $2$ bounds can differ. In fact, for finite odd $\ell$ and a scalar obstruction over the global field $F$, there are infinitely many nonisomorphic division algebras of any given odd degree $d\ge\ell$ prime to $\ell$ for which the equation is soluble everywhere locally but insoluble over $F$.
+
+What happens with several equations? For a finite system $\mathcal R$ write $D_F(\mathcal R)$ for the sizes of the matricial points of $X_{\mathcal R}$, the space defined by these relations. The scalar locus $C$ is the affine scheme obtained by making the variables commute. We use one explicit test in $2$ variables. Say that the system satisfies condition $(*)$ if, over an algebraic closure, a linear combination of the equations has one of the forms
+$$XY=c,\qquad Y=X^2$$
+after an invertible affine change of the $2$ generators. For example, a product of $2$ independent linear forms as leading part suffices, since translations absorb both linear coefficients. A square with a transverse linear term gives the second shape.
+
+{\samepage
+\begin{introtheorem}[All systems on $2$ generators]\label{thm:E}
+Let $F$ be any global field. For a finite system of free affine quadratic equations in $2$ variables, the Hasse principle in size $n$ fails exactly when all the following conditions hold.
+\begin{enumerate}
+\item Condition $(*)$ holds.
+\item $C=\operatorname{Spec}K$ for a separable quartic field $K/F$. Its normal closure has group $\mathbb Z_2^2$ or $A_4$, and at every ramified finite place the decomposition group acts intransitively on the $4$ embeddings of $K$.
+\item $n=2\ (4)$.
+\end{enumerate}
+Both groups occur over $\mathbb Q$. On $3$ generators, already $2$ equations over $\mathbb Q$ can fail at every odd size.
+\end{introtheorem}
+\par}
+
+For the $2$ groups in Theorem~\ref{thm:E}, take $Y=X^2$ over $\mathbb Q$ and impose respectively
+$$Y^2-60Y+16I=0,\qquad Y^2-XY-7Y+2X+9I=0$$
+Each system has global sizes $4\mathbb N$ and common local sizes $2\mathbb N$. The obstruction comes from the everywhere locally reducible polynomials studied by Guralnick, Schacher and Sonn~\cite{GSS}. To see why $(*)$ matters, take instead $X^2=13I$ and $Y^2=17I$. The scalar locus is the same as in the first system, yet companion matrices give size $2$.
+
+Once we allow more generators and equations, we can prescribe the global and local sizes almost freely. Addition and the inclusion of global sizes in the local ones are the only constraints.
+
+{\samepage
+\begin{introtheorem}[Prescribing $2$ size sets]\label{thm:F}
+Let $F$ be any global field and let $S\subset T$ be nonzero additive submonoids of $\mathbb N_0$, allowing $S=T$. There is a finite system $\mathcal R$ of free affine quadratic relations over $F$ such that
+$$\{0\}\cup D_F(\mathcal R)=S,\qquad \{0\}\cup D_{F_v}(\mathcal R)=T\quad\text{for every place }v$$
+Its coordinate algebra can be taken finite dimensional and separable.
+\end{introtheorem}
+\par}
+
+Even $2$ generators suffice if we allow higher degrees. For instance, for any $m\ge1$ we can arrange that scalar points exist everywhere locally and that the global sizes are precisely the positive multiples of $m$.
+
+The paper is organized as follows. Sections 1-2 relate the sizes to the quantum symmetry group and its noncrossing pairings. Section 3 treats affine conics and reconstruction from local scalar points. Section 4 proves the Hasse principle for a single quadric. Sections 5-7 determine the symmetric sizes, with separate constructions for ternary forms and for characteristic $2$. Sections 8-9 concern central powers and central simple targets. Section 10 treats systems on $2$ generators and Section 11 prescribes the global and local sizes of a system. Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Free quadrics and quantum symmetries}
+
+Let $F$ be a field. Given relations $\mathcal R$ in the free algebra on $N$ variables, consider the space $X_{\mathcal R}$ with coordinate algebra
+$$A(\mathcal R)=F\langle x_1,\ldots,x_N\rangle/(\mathcal R)$$
+where $(\mathcal R)$ is the $2$-sided ideal generated by the relations. For a single relation $f=0$ we write $X_f$ and $A(f)$. When $f$ has degree at most $2$ we call $X_f$ a free affine quadric, and for $N=2$ a free conic.
+
+A matricial point of $X_{\mathcal R}$ of size $n$ is a unital $F$-algebra map $A(\mathcal R)\to M_n(F)$. In other words, we replace the $x_i$ by matrices $T_i\in M_n(F)$, keeping the order of the factors and replacing each constant $h$ by $hI_n$. Simultaneous conjugation changes the basis of the corresponding module. We allow reducible representations.
+
+Write $D_F(\mathcal R)$ for the set of all such sizes $n$, and $D_F(f)$ for one equation. We use $\mathbb N=\{1,2,\ldots\}$ and $\mathbb N_0=\{0,1,\ldots\}$. Inclusions $\subset$ allow equality.
+
+Direct sums show that $\{0\}\cup D_F(\mathcal R)$ is an additive submonoid of $\mathbb N_0$. An extension $L/F$ gives $D_F(\mathcal R)\subset D_L(\mathcal R)$, while restriction of scalars gives $[L:F]D_L(\mathcal R)\subset D_F(\mathcal R)$ for a finite extension. More generally, if $A(\mathcal R)$ admits a module of dimension $n$ over $F$, each of its simple composition factors gives an admissible size. This yields a useful description even when the coordinate algebra itself is infinite dimensional.
+
+{\samepage
+\begin{proposition}
+The monoid $\{0\}\cup D_F(\mathcal R)$ is generated by the dimensions of the finite dimensional simple $A(\mathcal R)$-modules. In particular a scalar solution gives all positive sizes, and in the presence of a solution of size $2$ the only further datum needed is the least odd size, if one exists.
+\end{proposition}
+\par}
+
+\begin{proof}
+A finite dimensional module has a composition series, and dimensions add across short exact sequences. Conversely a direct sum of simple modules realizes every positive sum of their dimensions. If $2$ is available, adding copies realizes every even size and every odd size above the first odd one.
+\end{proof}
+
+Let $F$ be a global field, that is, a number field or a finite extension of a rational function field in one variable over a finite field. For a free quadric $X_f$ the Hasse principle in size $n$ asks whether $n\in D_{F_v}(f)$ for all places $v$ implies $n\in D_F(f)$. The local points can have quite different simple factors. The question concerns existence in a given size, with no requirement to approximate the chosen local points.
+
+Take a free conic in characteristic different from $2$ with nonsingular symmetric part. After translation and diagonalization the equation for a matricial point is
+$$aX^2+bY^2+\kappa[X,Y]=hI_n,\qquad [X,Y]=XY-YX,\qquad ab\ne0$$
+Write $s^2=-b/a$, $L=F(s)$, $c=h/a$, $U=X+sY$ and $V=X-sY$. For $ab+\kappa^2\ne0$ put $q=(\kappa-as)/(\kappa+as)$ and let $\ell$ be its order, possibly infinite.
+
+To see the link with quantum symmetries, put
+$$E=\begin{pmatrix}a&\kappa\\-\kappa&b\end{pmatrix},\qquad x=\binom{x_1}{x_2},\qquad f=x^tEx-h$$
+Take $h\ne0$ and $E$ invertible. The quantum group preserving $E$, introduced by Dubois-Violette and Launer~\cite{DVL}, has coordinate algebra $B(E)$ generated by the entries of $u$ subject to
+$$u^tEu=E,\qquad uE^{-1}u^t=E^{-1}$$
+Here $\Delta(u_{ij})=\sum_k u_{ik}\otimes u_{kj}$, $\varepsilon(u_{ij})=\delta_{ij}$ and $S(u)=E^{-1}u^tE$. We use the left coaction on the coordinates so that the first relation preserves $x^tEx$.
+
+{\samepage
+\begin{proposition}\label{pr:conicgroup}
+For $ab(ab+\kappa^2)h\ne0$ in characteristic different from $2$, the universal quantum group $G^+(f)$ acting linearly on $X_f$ is given by
+$$F(G^+(f))=B(E),\qquad \alpha(x_i)=\sum_j u_{ij}\otimes x_j$$
+On the space $W$ spanned by the $x_i$, the fixed tensors of degree $2$ form the line spanned by $\sum_{ij}E_{ij}x_i\otimes x_j$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Over the field of the isotropic lines of the scalar form, choose the lines as coordinate axes. The equation then reads $\lambda UV+\mu VU=h$ with $\lambda\mu\ne0$ by invertibility. Replacing $VU$ by $(h-\lambda UV)/\mu$ puts every word in the order $U^iV^j$. The process terminates by length and number of inversions, and $VU$ cannot overlap itself. Disjoint replacements commute, giving a unique normal form by induction. Thus $f$ spans all relations of degree at most $2$, also over $F$. The same reduction with $h=0$ gives the same basis of ordered monomials. Consequently, for the filtration by word length, the associated graded algebra is defined by the single homogeneous relation $x^tEx=0$.
+
+For a linear coaction with matrix $v$, the transformed relation must therefore be a multiple of $f$. Its constant term $-h$ forces the multiplier to be $1$. Hence $v^tEv=E$, and invertibility of $v$ gives the other relation. Conversely the displayed coaction respects $f$. Finally a fixed tensor with matrix $D$ satisfies $u^tDu=D$, so $E^{-1}D$ commutes with $u$. The entries $u_{ij}$ are linearly independent by Lemma 9.2 of~\cite{series2}. Thus $E^{-1}D$ commutes with all matrix units and is scalar.
+\end{proof}
+
+The cup $C$ and cap $D$ on $W$ are the intertwiners
+$$C(1)=\sum_{ij}E_{ij}x_i\otimes x_j,\qquad D(x_i\otimes x_j)=(E^{-1})_{ij}$$
+by the $2$ defining relations. The $2$ ways of straightening a bent string give $EE^{-1}=E^{-1}E=I$. Closing a string gives
+$$\delta=DC(1)=Tr(E^{-1}E^t)=\frac{2(ab-\kappa^2)}{ab+\kappa^2}=-(q+q^{-1})$$
+This is the parameter relation of Bichon~\cite{bic}. At $h=1$ in characteristic $0$ we recover the parameter $q$ of $G^+(f)$ in~\cite{OB} up to inversion. The scalar equation is $ax^2+by^2=h$. Thus changing the level can change the scalar points while leaving the quantum group fixed.
+
+For $E=I_2$ we have $G^+(f)=O_2^+$ and the usual pairings of~\cite{BS}. For $\kappa\ne0$ even a change of basis cannot give the ordinary cup $\sum_i x_i\otimes x_i$, since the fixed line has no nonzero symmetric tensor. What survives is the calculus of noncrossing pairings, with $C,D$ in place of the ordinary cup and cap.
+
+More explicitly, a pairing $\pi\in NC_2(2k)$ gives a fixed tensor by inserting cups inside one another or side by side, according to $\pi$. The cap diagram of $\nu$ applied to this tensor gives $\delta^{|\pi\vee\nu|}$, where the join is taken among all partitions, so its blocks are the connected components of the $2$ pairings together. Indeed each string straightens and each closed component contributes $\delta$. This calculation needs no assumption of semisimplicity.
+
+The cup tensors are linearly independent even when this matrix of contractions is singular. In the isotropic basis each cup is a sum of $U\otimes V$ and $V\otimes U$ with both coefficients nonzero. Order words lexicographically with $U$ first. The first word of each tensor has $U$ at the left ends and $V$ at the right ends. These words determine the noncrossing pairing by matching each $V$ to the last unmatched $U$. Distinct first words give independence over the splitting field and hence over $F$.
+
+\section{Odd sizes and noncrossing pairings}
+For the remainder of this section $2ab(ab+\kappa^2)h\ne0$. The restriction to a binary relation is used to obtain $2$ coordinates on the isotropic lines of a quadratic form.
+
+{\samepage
+\begin{lemma}\label{lem:split}
+Over $L$, the conic equation $aX^2+bY^2+\kappa[X,Y]=hI_n$ is equivalent to
+$$VU-qUV=c(1-q)I_n$$
+The parameter satisfies
+$$q+q^{-1}=\frac{2(\kappa^2-ab)}{\kappa^2+ab},\qquad q\ne1$$
+When $s\notin F$ the equation descends by $\sigma U=V$, $\sigma V=U$ and $\sigma q=q^{-1}$. When $s\in F$ the scalar equation always has a solution.
+\end{lemma}
+\par}
+
+\begin{proof}
+Expanding gives $UV=X^2-s^2Y^2-s[X,Y]$ and $VU=X^2-s^2Y^2+s[X,Y]$. Thus the left side of the conic equation is $(a+\kappa/s)VU/2+(a-\kappa/s)UV/2$. Both coefficients are nonzero because their product is $-(\kappa^2+ab)/(4s^2)$. Division gives the claimed commutation relation. The identity for $q+q^{-1}$ follows on adding the $2$ fractions, using $a^2s^2=-ab$. Since $2as\ne0$, the $2$ entries of the fraction for $q$ are distinct. The inverse formulas $X=(U+V)/2$, $Y=(U-V)/(2s)$ show descent. For $s\in F$, take $U=1$, $V=c$.
+\end{proof}
+
+For a nonsplit pair of isotropic lines, a scalar solution is equivalent to $c\in N_{L/F}(L^\times)$, by writing $U=x+sy$.
+
+{\samepage
+\begin{lemma}\label{lem:norm}
+Let $s\notin F$, and let $X,Y$ be a solution over $F$ of size $n$. On $L^n$ put $Z=UV-cI_n$. Write $r$ for the dimension of the invertible part of $Z$ and $d=n-r$ for that of the nilpotent part. Then
+$$r>0\ \Longrightarrow\ \ell<\infty\text{ and }\ell\mid r, \qquad c^d\in N_{L/F}(L^\times)$$
+with the norm condition valid also for $r=0$.
+\end{lemma}
+\par}
+
+\begin{proof}
+We have
+$$VU=cI_n+qZ,\qquad ZU=qUZ,\qquad VZ=qZV,\qquad \sigma Z=qZ$$
+Consequently $\ker Z^n$ and $\operatorname{im}Z^n$ are stable under $U,V$ and conjugation. They are complementary by stabilization of the kernels and images. Each subspace has a basis over $L$ consisting of fixed vectors. Indeed, every vector $w$ in such a subspace equals $(w+\sigma w)/2+s(w-\sigma w)/(2s)$, with both coefficients of $1,s$ fixed. On $\ker Z^n$ the matrices of $U,V$ in a fixed basis are conjugate under $\sigma$. Hence
+$$N_{L/F}\det(U|_{\ker Z^n})=\det((cI_n+Z)|_{\ker Z^n})=c^d$$
+On $\operatorname{im} Z^n$ the equality of characteristic polynomials of $UV$ and $VU$ gives $\det Z=\det(qZ)$ on this summand. Indeed $\det(I-tUV)=\det(I-tVU)$ by block elimination on $\left(\begin{smallmatrix}I&tU\\V&I\end{smallmatrix}\right)$. Since $Z$ is invertible there, $q^r=1$. This argument also covers singular $U$ or $V$ on the invertible part of $Z$.
+\end{proof}
+
+If $c$ is not a norm, then $d$ is even, since $c^2=N_{L/F}(c)$. It remains to exhibit the odd size allowed by Lemma~\ref{lem:norm}.
+
+{\samepage
+\begin{lemma}\label{lem:shift}
+Suppose $q$ has finite order $\ell>1$. Over $L$ there exists a pair satisfying $VU-qUV=c(1-q)I_\ell$ with $U^\ell=V^\ell=0$ that generates $M_\ell(L)$. If $s\notin F$ this pair descends to a point of the original conic in size $\ell$ exactly when
+$$D=c^{\ell-1}\ell\in N_{L/F}(L^\times)$$
+For odd $\ell$ the condition is automatic. For even $\ell$ it is equivalent to $2c\in N_{L/F}(L^\times)$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Take the basis $e_0,\ldots,e_{\ell-1}$, with vectors beyond the ends interpreted as zero. Define
+$$Ue_j=e_{j+1},\qquad Ve_j=d_j e_{j-1},\qquad d_j=c(1-q^j)$$
+Now $d_{j+1}-qd_j=c(1-q)$ and $d_0=d_\ell=0$, giving the relation at every index. The diagonal entries $d_j$ of $UV$ are distinct. Interpolation gives every coordinate projector. The $2$ shifts connect each pair of consecutive lines in both directions, so all matrix units are generated.
+
+Assume $s\notin F$. A descent operator is a $\sigma$-semilinear involution interchanging $U$ and $V$ under conjugation. Its fixed vectors give the required $F$-basis by the decomposition used in Lemma~\ref{lem:norm}, with the involution in place of $\sigma$. Conversely a basis in which $X,Y$ have coefficients in $F$ gives such an involution. Define the semilinear map
+$$Je_j=r_j e_{\ell-1-j},\qquad r_0=1,\qquad r_{j+1}=d_{\ell-1-j}r_j\quad(0\le j\le\ell-2)$$
+The recursion gives $JU=VJ$ and the equality $\sigma d_j=d_{\ell-j}$ gives $JV=UJ$, including at the zero ends. Hence $J^2$ commutes with a full matrix algebra. Its scalar value on $e_0$ is
+$$r_{\ell-1}=\prod_{j=1}^{\ell-1}d_j=c^{\ell-1}\ell=D$$
+using $(T^\ell-1)/(T-1)$ at $T=1$. The integer $\ell$ is nonzero in $F$ since in characteristic $p$ a finite subgroup of a field's multiplicative group has order prime to $p$. Any other semilinear intertwiner differs by a scalar, by composing with $J^{-1}$. Rescaling $J$ by $z$ multiplies its square by $N_{L/F}(z)$. Pairing $d_j$ with $d_{\ell-j}$ exhibits $D$ as a norm apart from the unpaired factor $d_{\ell/2}=2c$ for even $\ell$.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:A}
+Let $F$ be a field of characteristic different from $2$. Consider $aX^2+bY^2+\kappa[X,Y]=hI_n$ with $ab(ab+\kappa^2)h\ne0$, and let $\ell$ be the order of $q=(\kappa-as)/(\kappa+as)$, where $s^2=-b/a$. A scalar point gives $D_F(f)=\mathbb N$. Without a scalar point the even sizes always occur, and an odd size $n$ occurs exactly when $\ell$ is finite and odd and $n\ge\ell$. For finite odd $\ell$ there is an absolutely irreducible pair of size $\ell$ with $U,V$ nilpotent.
+\end{theorem}
+\par}
+
+\begin{proof}
+A scalar point gives scalar matrices of every size. In its absence $s\notin F$ and $c$ is not a norm. Lemma~\ref{lem:norm} forces the claimed divisibility on dimensions. Every even size is available by taking direct sums of
+$$
+X=\begin{pmatrix}0&c\\1&0\end{pmatrix},\qquad Y=0
+$$
+When $\ell$ is finite and odd, Lemma~\ref{lem:shift} realizes size $\ell$ over $F$, with absolute irreducibility since the algebra already becomes a full matrix algebra over $L$. Direct sums with the displayed pair give all larger odd sizes.
+\end{proof}
+
+For an ordinary orthogonal easy quantum group the standard cup is fixed. Proposition~\ref{pr:conicgroup} then forces $E$ to be scalar in the corresponding basis, so $q=-1$. Thus without scalar points only even sizes occur. For example, $x^2+y^2=1$ and $x^2+y^2=-1$ over $\mathbb Q$ have the same quantum group $O_2^+$, with size sets $\mathbb N$ and $2\mathbb N$ respectively.
+
+How can we detect the exceptional sizes for a general $E$ using only pairings? With $\delta=Tr(E^{-1}E^t)$, form the matrices of contractions
+$$G_k(\delta)=\left(\delta^{|\pi\vee\nu|}\right)_{\pi,\nu\in NC_2(2k)},\qquad G_0=(1)$$
+These are the meander matrices of Di Francesco, Golinelli and Guitter~\cite{DFGG}. Moving each endpoint one step around the circle permutes the pairings and preserves the number of loops. Write $\rho$ for this rotation. It preserves the kernel of $G_k$. We rotate diagrams here. An ordinary cyclic permutation of tensor factors need not preserve the fixed tensors.
+
+We use the Temperley-Lieb calculus. Draw $k$ points above and $k$ below a rectangle in the cyclic order of the circle. Multiply by stacking, from bottom to top, replacing each closed loop by $\delta$. Reflection across a horizontal line is denoted by $*$. Joining the corresponding upper and lower points on the outside gives the trace. Thus $G_k$ is the matrix of $(x,y)\to Tr(x^*y)$ on these diagrams.
+
+Let $C_i$ insert a cup at positions $i,i+1$ among $r+1$ strings, leaving $r-1$ strings straight. For $1\le i,j\le r$ take the coefficient of the identity diagram in $C_i^*C_j$. This gives the tridiagonal matrix
+$$T_r=\begin{pmatrix}
+\delta&1&&\\
+1&\delta&\ddots&\\
+&\ddots&\ddots&1\\
+&&1&\delta
+\end{pmatrix},\qquad \Delta_r=\det T_r$$
+Indeed, coincident positions give a loop, neighbors straighten, and disjoint positions leave a cup and a cap. Expansion gives $\Delta_0=1$, $\Delta_1=\delta$ and $\Delta_{r+1}=\delta\Delta_r-\Delta_{r-1}$.
+
+Elias~\cite{Elias} computed the rotation eigenvalue of the first negligible Jones-Wenzl projector. See also Hazi~\cite{Hazi} for rotatability in the two-colored calculus over commutative rings. We recall the calculation in our loop convention, keeping track of the first singular Gram matrix.
+
+{\samepage
+\begin{lemma}\label{lem:rotation}
+The first singular $G_k$ occurs at the first zero $\Delta_k$. At this index its kernel has dimension $1$ and rotation acts on it by
+$$\lambda=\frac{(-1)^{k-1}}{\Delta_{k-1}}$$
+If the sequence has no zero, all the $G_k$ are invertible.
+\end{lemma}
+\par}
+
+\begin{proof}
+Suppose $\Delta_0,\ldots,\Delta_{k-1}$ are nonzero. We recall the Jones-Wenzl recursion~\cite{Wenzl}. Up to $j=k$ it gives an idempotent $p_j=p_j^*$ with identity coefficient $1$, killed by every adjacent cap above and cup below. Closing its last string gives $(\Delta_j/\Delta_{j-1})p_{j-1}$ for $j\ge1$.
+
+Indeed start with $p_0,p_1$ the identities. Put $P=p_j\otimes 1$ and $a=PC_j$, where $C_j$ adds the last $2$ positions. Then $a=ap_{j-1}$, since each nonidentity diagram on $j-1$ strings has an upper cup killed by $p_j$. By closing the last string of $p_j$ we get $a^*a=(\Delta_j/\Delta_{j-1})p_{j-1}$. Hence
+$$p_{j+1}=P-\frac{\Delta_{j-1}}{\Delta_j}aa^*$$
+is a self-adjoint idempotent. It kills the first $j-1$ cup positions by $P$, and the last because $a^*C_j=a^*a$. The correction has fewer than $j+1$ through strings. Closing the last string of $aa^*$ gives $p_j^2=p_j$, so the new closing factor is $\delta-\Delta_{j-1}/\Delta_j$. This proves the recursion, including $Tr(p_j)=\Delta_j$.
+
+Assume inductively that $G_{k-1}$ is invertible. Contracting any $2$ adjacent endpoints of a kernel vector $y$ for $G_k$ gives zero, since pairing the result with a smaller diagram just inserts a cup in the test diagram. Thus $yp_k=y$. On the other hand $yp_k$ is the identity coefficient of $y$ times $p_k$, since $p_k$ kills every other diagram. Pairing $p_k$ with the identity gives $\Delta_k$, and all its other pairings vanish. This proves the first assertion.
+
+At the first zero with $k\ge2$, write
+$$p_k=1+\sum_{i,j=1}^{k-1}b_{ij}C_iC_j^*+\text{terms with at most }k-4\text{ through strings}$$
+Here $C_i$ adds a cup to $k-2$ strings. In $p_k C_l=0$, keeping the terms with $k-2$ through strings gives $I+bT_{k-1}=0$. A one-step rotation of the identity puts a cup and a cap at opposite ends. For example, at $k=4$ we have
+$$
+\begin{tikzpicture}[baseline=-.55ex,x=.58cm,y=.58cm,thick]
+\foreach \x in {0,1,2,3}{
+  \draw[citeblue] (\x,1) to (\x,-1);
+  \foreach \y in {1,-1}{
+    \fill (\x,\y) circle (1.7pt);
+    \fill (\x+7,\y) circle (1.7pt);
+  }
+}
+\draw[-{Stealth}] (4,0) to node[above] {$\rho$} (6,0);
+\draw[linkred] (7,1) .. controls (7,.1) and (8,.1) .. (8,1);
+\draw[linkred] (9,-1) .. controls (9,-.1) and (10,-.1) .. (10,-1);
+\foreach \x in {7,8} \draw[citeblue] (\x,-1) .. controls (\x,.4) and (\x+2,-.4) .. (\x+2,1);
+\end{tikzpicture}
+$$
+Thus the inverse rotation of the identity is $C_1C_{k-1}^*$ or its reflection. Since $b=-T_{k-1}^{-1}$ is symmetric, the identity coefficient of $\rho p_k$ is $b_{1\,k-1}$ in either case. The corner minor of $T_{k-1}$ is triangular with diagonal $1$, giving the stated value. At $k=1$ the only pairing is fixed, as required.
+\end{proof}
+
+Once scalar points are excluded, we can read the remaining obstruction from the pairings.
+
+{\samepage
+\begin{theorem}\label{th:rotation}
+Suppose $ab(ab+\kappa^2)h\ne0$, $2\ne0$ in $F$, and $ax^2+by^2=h$ has no scalar point. Then the conic admits an odd size if and only if a first singular $G_k(\delta)$ exists and rotation acts by $-1$ on its kernel. In this case the least odd size is $k+1$.
+\end{theorem}
+\par}
+
+\begin{proof}
+By Lemma~\ref{lem:split} we have $q\ne1$. Suppose first that $q\ne-1$. Solving the recursion at $\delta=-(q+q^{-1})$ gives
+$$\Delta_j=(-1)^j\frac{q^{j+1}-q^{-j-1}}{q-q^{-1}}$$
+Consequently the first zero occurs at $k=d-1$ for $d$ the order of $q^2$, and there is no zero for infinite order. For finite $d$ the rotation formula of Lemma~\ref{lem:rotation} becomes $\lambda=-q^d$. Thus $\lambda=-1$ exactly when $q$ has odd order, in which case that order is $d$. For $q=-1$ we have $\Delta_j=j+1$. There is no zero in characteristic $0$, and in odd characteristic $p$ the first zero is at $p-1$ with rotation sign $+1$. The conclusion now follows from Theorem~\ref{pf:A}.
+\end{proof}
+
+The ranks alone cannot give this test. Each noncrossing pairing joins odd to even positions, so it defines a permutation $\sigma_\pi$ from the odd positions to the even ones, both lists in increasing order. The loops of $\pi,\nu$ are the cycles of $\sigma_\pi^{-1}\sigma_\nu$. For the diagonal matrix $S$ of the signs of these permutations $\sigma_\pi$ we get
+$$G_k(-\delta)=(-1)^k S G_k(\delta) S$$
+Thus changing the loop sign preserves all ranks.
+
+{\samepage
+\begin{example}\label{ex:signs}
+Over $\mathbb Q$ consider $-X^2-3Y^2+\kappa[X,Y]=I$. There is no scalar point. At $\kappa=-1,-3$ the loop values are $1,-1$ respectively. In the basis $(12)(34),(14)(23)$ we have
+$$G_2(\delta)=\begin{pmatrix}\delta^2&\delta\\ \delta&\delta^2\end{pmatrix},\qquad
+\rho=\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
+The kernel is spanned by $(1,-\delta)$. The first conic has every size $n\ge2$ and the second has only even sizes.
+\end{example}
+\par}
+
+This happens for every prescribed odd minimum $d\ge3$. Take a primitive $d$th root $\zeta$, $F=\mathbb Q(\zeta+\zeta^{-1})$ and $s=(\zeta-1)/(\zeta+1)$. Then $b=s^2\in F$ is negative at every real place. In
+$$-X^2+bY^2+\kappa[X,Y]=I$$
+the choices $\kappa=1,b$ give $q=\zeta,-\zeta$ respectively. Neither scalar equation has a real point. The loop values are opposite, and only the first conic admits odd sizes, starting at $d$. The programs \texttt{gramcheck.py} and \texttt{rotation.py} compute the ranks and rotations directly in small degrees.
+
+\section{Affine conics over global fields}
+In characteristic different from $2$ the quadratic part uniquely splits into a symmetric form and a multiple of $[X,Y]$. An invertible linear change of variables multiplies the latter coefficient by its determinant. Diagonalization of the symmetric form and translation in its nonsingular summand preserve all sizes over every extension. Rank $2$ gives $aX^2+bY^2+\kappa[X,Y]=hI_n$ with $ab\ne0$. In rank $1$ the equation becomes $aX^2+\kappa[X,Y]+tY=hI_n$ with $a\ne0$.
+
+{\samepage
+\begin{proposition}[Boundary cases]\label{prop:rest}
+Over $F$ of characteristic different from $2$, suppose the affine quadratic relation has no scalar solution. Outside the nonsingular case $ab(ab+\kappa^2)h\ne0$ the possibilities are as follows.
+\begin{enumerate}
+\item In rank $1$, $t=0$ and $h/a$ is nonsquare. The set $D_F(f)$ is $2\mathbb N$ unless $\kappa\ne0$ and $\operatorname{char}F=p>0$, when it is $(2\mathbb N_0+p\mathbb N_0)-\{0\}$.
+\item In rank $0$, the equation reduces to $\kappa[X,Y]=hI_n$ with $h\ne0$. The set $D_F(f)$ is $p\mathbb N$ if $\kappa\ne0$ and $\operatorname{char}F=p>0$, and empty otherwise.
+\end{enumerate}
+\end{proposition}
+\par}
+
+\begin{proof}
+In rank $2$, $h=0$ gives the origin and $ab+\kappa^2=0$ gives $-b/a=(\kappa/a)^2$. In the latter case the binary form splits as a product of independent linear forms and represents every scalar. In rank $1$, $t\ne0$ gives a scalar solution with $x=0$. If $t=0$, absence of a scalar point means $h/a$ is nonsquare. The $2$-dimensional block with $X^2=(h/a)I$ and $Y=0$ still works. For $\kappa=0$, $X$ makes the space a vector space over $F(\sqrt{h/a})$, so its $F$-dimension is even.
+
+Suppose $\kappa\ne0$. Over an algebraic closure write $X$ in generalized eigenspace blocks. For an eigenvalue $\lambda$ of multiplicity $m_\lambda$, the diagonal block of $[X,Y]$ is a commutator with the corresponding block of $X$. Its trace vanishes. Thus
+$$m_\lambda(h-a\lambda^2)=0\quad\text{in }\bar F$$
+The roots of $T^2-h/a$ have equal multiplicity by Galois conjugation. All other multiplicities vanish in characteristic $0$ and are divisible by $p$ in characteristic $p$. In the latter case size $p$ is attained on $F[z]/(z^p)$ with $X$ multiplication by $z$ and $Y=-(h-aX^2)(d/dz)/\kappa$. The derivative acts on this quotient since $(z^p)'=0$, and $[X,d/dz]=-I$.
+
+In rank $0$ any nonzero linear term gives a scalar solution. With both absent the trace requires $nh=0$. If $\kappa=0$ the equation is impossible for $h\ne0$. For $\kappa\ne0$ in characteristic $p$ the same truncated polynomial construction with $a=0$ realizes size $p$. Direct sums finish the proof.
+\end{proof}
+
+For a binary relation over a global field of characteristic different from $2$, existence in a given size is therefore a local question.
+
+In rank $2$ with $h\ne0$ apply Hasse-Minkowski~\cite{Voight} to $ax^2+by^2-hz^2$. If a nonzero isotropic vector has $z=0$, the binary part is split and represents $h$ anyway. In rank $1$ with $t=0$ and $h\ne0$ apply the same theorem to $ax^2-hz^2$, where a nontrivial zero necessarily has $z\ne0$. All remaining scalar cases are decided by vanishing of coefficients. If a scalar solution exists, every size is available. Otherwise at least $1$ completion lacks a scalar solution. There the size set is exactly the global one by the \hyperref[pf:A]{odd-size formula} or Proposition~\ref{prop:rest}. Indeed, the rank, characteristic and nonvanishing conditions persist. Embedding the chosen square root into an algebraic closure of the completion preserves the order of $q$ up to inversion. Since every global solution extends to every completion, the intersection of all local size sets is the global one.
+
+For a $p$-adic field the scalar test in rank $2$ with $h\ne0$ amounts to the Hilbert symbol $(-b/a,h/a)_F=1$. The symbol is $1$ precisely when the second entry is a norm from the quadratic algebra determined by the first, including the split algebra. This works at dyadic places as well. For a prescribed odd $n$ the remaining test requires only checking whether $q^j=1$ for some odd $j\le n$.
+
+How much of the conic does its quantum group remember? Write the equation at level $1$, dividing the matrix by the level. We call $x^tEx=1$ and $x^tE'x=1$ linearly equivalent when $E'=P^tEP$ for some $P\in GL_2(F)$.
+
+{\samepage
+\begin{theorem}[Reconstruction from local scalar points]\label{th:recover}
+Let $F$ be a global field of characteristic different from $2$. Suppose $E,E'$ and their symmetric parts are invertible of size $2$. The conics are linearly equivalent if and only if
+\begin{enumerate}
+\item $B(E)\simeq B(E')$ as Hopf algebras over $F$,
+\item at each place of $F$ the $2$ conics either both have a scalar point or both have none.
+\end{enumerate}
+If both matrices are nonsymmetric, the first test is equivalent to equality of their loop values.
+\end{theorem}
+\par}
+
+\begin{proof}
+A linear equivalence gives both conditions. Conversely Theorem 9.4 of~\cite{series2} identifies the Hopf isomorphism with an isomorphism of matrix algebras with the anti-automorphisms $T\to E^{-1}T^tE$ and $T\to (E')^{-1}T^tE'$. By innerness of matrix algebra automorphisms, the forms are congruent up to a scalar. Changing coordinates, take $E'=\lambda E$ and $E=diag(a,b)+\kappa J$ with $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+
+In the quadratic algebra $L=F[t]/(t^2+b/a)$ the scalar form is $aN(x+ty)$. At a place $v$, the tests ask whether $1/a$ and $1/(\lambda a)$ are norms from $L\otimes_F F_v$. The local norm subgroup has index at most $2$ by the Hilbert symbol criterion~\cite{Voight}. Agreement of the answers therefore makes $\lambda$ a norm everywhere. The binary Hasse principle gives $z\in L$ of norm $\lambda$. Its multiplication matrix $P$ scales the symmetric part by $\lambda$ and has determinant $\lambda$. Thus $P^tJP=\lambda J$ as well, giving the required congruence.
+
+Finally the loop value is unchanged by congruence or scaling. If $\kappa\ne0$, replace $y$ by $ay/\kappa$ and divide the form by $a$. The resulting matrix is
+$$\begin{pmatrix}1&1\\-1&t_0\end{pmatrix},\qquad t_0=\frac{ab}{\kappa^2}=\frac{2+\delta}{2-\delta}$$
+so the loop value determines the form up to congruence and scaling.
+\end{proof}
+
+{\samepage
+\begin{example}
+Take $E=\left(\begin{smallmatrix}-1&-1\\1&-3\end{smallmatrix}\right)$ over $\mathbb Q$. Both $E$ and $2E$ give the same quantum group and the same global sizes $n\ge2$ by Example~\ref{ex:signs} and Theorem~\ref{pf:A}. But $2$ is not a norm from $\mathbb Q_2(\sqrt{-3})$, the unramified quadratic extension, since norms have even valuation. Indeed $(1+\sqrt{-3})/2$ satisfies $T^2-T+1=0$, irreducible modulo $2$. Thus the local scalar tests at $2$ differ.
+\end{example}
+\par}
+
+For symmetric matrices the loop is always $2$. Even all local sizes together with this value cannot distinguish $diag(1,1)$ from $diag(1,3)$ over $\mathbb Q$. Both have scalar points, but the determinants have different square classes.
+
+The analogous calculation in characteristic $2$ starts with the polar form. Write the relation over a field of characteristic $2$ as
+$$aX^2+BXY+CYX+bY^2+eX+gY=hI,\qquad \beta=B+C$$
+The coefficient $\beta$ measures the polar form of the scalar quadratic part.
+
+{\samepage
+\begin{proposition}\label{prop:two}
+Suppose the characteristic-$2$ equation above has no scalar point. If $\beta=0$, the size set is $2\mathbb N$, except for a nonzero constant relation, which admits no size. If $\beta\ne0$, translate to eliminate the linear terms and denote the new right hand side by $h'I$. Take $s,s'$ to be the $2$ roots of $aT^2+\beta T+b$. With
+$$U=X+sY,\quad V=X+s'Y,\quad c=h'/a,\qquad q=\frac{B-as}{B-as'}$$
+where $X,Y$ now denote translated variables, the \hyperref[pf:A]{odd-size formula} holds. Every finite order here is odd.
+\end{proposition}
+\par}
+
+\begin{proof}
+If $\beta=0$, then $BXY+CYX=B[X,Y]$. In odd size taking traces gives a scalar point $({Tr}X,{Tr}Y)$ since ${Tr}(X^2)=({Tr}X)^2$ in characteristic $2$. When $a\ne0$, set $Y=0$ and take the companion matrix of the monic polynomial $(aT^2+eT-h)/a$. The case $b\ne0$ is symmetric. When $a=b=0$, absence of scalar solutions forces $e=g=0$ and $h\ne0$. If $B\ne0$, use $X=E_{12}$ and $Y=(h/B)E_{21}$ in size $2$. Otherwise the equation is inconsistent.
+
+If $\beta\ne0$, translation by $(g/\beta,e/\beta)$ kills both linear terms. Then $h'\ne0$. The scalar form cannot be split, since a product of $2$ independent linear forms represents every value. In particular $a,b\ne0$ and the $2$ roots generate a separable quadratic extension $L$. Writing the translated quadratic part as $A VU+A' UV$ gives
+$$A+A'=a,\quad As+A's'=B,\qquad A=\frac{B-as'}{s-s'},\qquad -A'/A=q$$
+Both coefficients are nonzero, $q\ne1$, and conjugation interchanges $U,V$ and inverts $q$. Thus $VU-qUV=c(1-q)I_n$. The scalar condition is $c\in N_{L/F}(L^\times)$, using $U=x+sy$.
+
+The only point in the proofs of Lemmas~\ref{lem:norm} and \ref{lem:shift} requiring replacement is the fixed-vector decomposition. For any semilinear involution $J$ on a stable space, write
+$$w=w_0+s w_1,\qquad w_1=(w-Jw)/(s-s'),\qquad w_0=w-s w_1$$
+Both $w_i$ are fixed, and the expression is unique by applying $J$. Choosing a basis among fixed vectors proves the same descent assertions. The shift products still pair conjugate factors, since a field of characteristic $2$ has no element of order $2$. A $2$-dimensional block is obtained by setting $Y=0$ as before. This proves the size formula.
+\end{proof}
+
+To finish the binary Hasse principle, suppose first that the scalar equation has points over all completions of a global field of characteristic $2$. For a genuine scalar quadratic, Hasse-Minkowski~\cite{Voight} gives a nontrivial zero of its homogenization. If this lies at infinity, a linear coordinate change moves its direction to $(1,0)$, so the affine equation takes the form
+$$x(\beta' y+e')+b'y^2+g'y=h''$$
+If $\beta'$ or $e'$ is nonzero, choose $y$ with nonzero coefficient of $x$ and solve. Otherwise only a univariate equation remains. For degree $2$ its binary homogenization has no nontrivial zero at infinity, so a second application of Hasse-Minkowski suffices. Lower degrees are immediate. Thus absence of a global scalar point is detected at some completion. At any such completion Proposition~\ref{prop:two} gives exactly the global size set, because the coefficients determining each branch and the order of $q$ are preserved. The binary Hasse principle thus holds in every characteristic.
+
+The separable coordinates in Proposition~\ref{prop:two} also apply in the presence of scalar points whenever $a h' A A'\ne0$. The $2$ roots may then already lie in $F$. In this split case no descent is needed and we can prescribe central powers of $U,V$ independently.
+
+\section{Any number of generators}
+\label{sec:many}
+
+Let $X_f$ be a free quadric in $N$ variables, with $W=F^N$ the space of directions. Write the equation for a matricial point as $f(T)=0$, with
+$$f(T)=\sum_{ij}B_{ij}T_i T_j+\sum_i l_iT_i-hI,\qquad Q(x)=x^t Bx,\qquad P=B+B^t$$
+We use $B$ and $P$ for their bilinear forms too. Restricting to directions $u_1,\ldots,u_r$ means substituting $T_i=\sum_j(u_j)_i Y_j$ and gives a sufficient test for existence in any size. An invertible change of directions preserves the entire problem. The first new case involves $3$ directions.
+
+{\samepage
+\begin{lemma}[$3$ directions]\label{lem:three}
+Suppose $N=3$ and $Q$ is anisotropic over $F$. Unless $F$ has characteristic $2$ and $P=0$, a solution exists in size $3$.
+\end{lemma}
+\par}
+
+\begin{proof}
+If $B$ is symmetric then the characteristic is different from $2$. Translate to remove the linear term and diagonalize to obtain $\sum_{i=1}^3 a_iT_i^2=h'I$ with $a_i\ne0$. Assign the $3$ unordered pairs $\{j,k\}$ of distinct basis indices to the $3$ variables. For the pair assigned to $i$ take $T_i=E_{jk}+(h'/(2a_i))E_{kj}$. Each index belongs to $2$ pairs, so the sum is $h'I$.
+
+Otherwise $B$ is invertible by anisotropy. Set
+$$S=B^{-1}B^t,\qquad \alpha=-B^{-1}l,\qquad \phi=\alpha^tB+l^t=\alpha^t(B-B^t)$$
+There is a plane $M\subset\ker\phi$ not preserved by $S$. Indeed $S$ is nonscalar, since any eigenvalue $\lambda$ over $F$ equals $1$ by $x^tBSx=Q(x)$ and anisotropy, and $S\ne I$. If $\phi=0$, choose a vector $x$ with $Sx$ outside its line and take a plane containing $x$ but not $Sx$. If $\phi\ne0$, invariance of $\ker\phi$ would make $\phi$ a left eigenvector with eigenvalue one. But $z=(S-I)\alpha$ satisfies $Bz=\phi^t$, so $\phi z=Q(z)\ne0$.
+
+Let $R$ be a $3\times2$ matrix with columns a basis of $M$. Writing $r_i$ for its rows and $c_i$ for the columns of a $2\times3$ matrix $C$, set
+$$
+T_i=\begin{pmatrix}\alpha_i&r_i\\ c_i&0_{2\times2}\end{pmatrix}
+$$
+The off-diagonal equations are $\phi R=0$ and $C(B\alpha+l)=0$, while $Q(\alpha)+l^t\alpha=0$. The $2$ remaining equations are
+$$CBR=h I_2,\qquad {Tr}(CB^tR)=h$$
+First choose $C_0$ with $C_0BR=hI_2$. A nonzero row $w$ annihilating $BR$ has $wB^tR\ne0$ by noninvariance of $M$. Putting $C=C_0+u w$ with $u$ a $2$-component column changes the trace by $wB^tR u$, which can take any prescribed value.
+\end{proof}
+
+We apply the construction on a suitable $3$-dimensional subspace of the space of directions.
+
+{\samepage
+\begin{theorem}[Reduction to at most $2$ variables]\label{thm:many}
+For any field and any finite number of generators, a free affine quadratic equation either reduces to a relation in at most $2$ generators by a linear change and omission of unused variables, has the same size set as a scalar commutator equation, or its size set is $\mathbb N$, $2\mathbb N$, or all sizes at least $2$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Assume there is no scalar point. If $Q=0$, then $l=0$ and $B$ is alternating. For $B=0$ the relation is inconsistent. Otherwise a pair of directions with nonzero pairing gives a commutator equal to a nonzero scalar. The trace obstruction and the truncated derivative construction of Proposition~\ref{prop:rest} give exactly the positive multiples of the characteristic in positive characteristic, and no sizes in characteristic $0$. This is the same size set as for the binary restriction.
+
+Now $Q\ne0$, and a restriction to one direction with nonzero quadratic coefficient gives a companion matrix in size $2$. If the characteristic is $2$ and $P=0$, the trace argument of Proposition~\ref{prop:two} works in any number of variables and gives exactly the even sizes.
+
+Let $R_0=\{z:Q(z)=0\}$. For each such $z$, $f(x+tz)$ on scalars is affine in $t$ with slope $P(x,z)+l^tz$. Any nonzero slope gives a scalar solution. Hence $P(W,R_0)=0$ and $l^tR_0=0$, and $R_0$ is a linear subspace. On any complement $W_0$ the form $Q$ is anisotropic. If $\dim W_0\ge3$, choose $3$ independent directions there, including $2$ with nonzero polar pairing in characteristic $2$. Such a pair exists since $P\ne0$ in that case. Lemma~\ref{lem:three} gives size $3$, so all sizes from $2$ onwards occur by addition.
+
+Suppose $\dim W_0\le2$. If $B(W,R_0)=0$, then also $B(R_0,W)=0$ and the variables in $R_0$ disappear. Otherwise the polar form on $W_0$ is nonsingular, by anisotropy in odd characteristic and by $P\ne0$ in characteristic $2$. Translate to remove $l$, writing $h'$ for the new level. Choose $z\in R_0$ such that $\lambda=B(-,z)\ne0$. If $\lambda$ vanishes on $R_0$ and $\dim W_0=1$, all terms use at most $2$ directions after choosing a basis of $R_0$ adapted to the functional $B(x,-)$ for a generator $x$ of $W_0$, provided $B(R_0,R_0)=0$. If $B(R_0,R_0)\ne0$ choose $z$ from the outset with $\lambda|_{R_0}\ne0$.
+
+In all remaining cases choose $x,y$ with $\lambda(x)\ne0$, $\lambda(y)=0$ and $P(x,y)\ne0$. When $\lambda|_{R_0}\ne0$, lift $2$ vectors with nonzero polar pairing from $W_0$ by adding elements of $R_0$ to prescribe their $\lambda$ values. Otherwise $\dim W_0=2$. Take nonzero $y\in W_0\cap\ker\lambda$ and choose $x\in W_0$ off the union of the $2$ proper subspaces $\ker\lambda$ and $\ker P(-,y)$. Add a multiple of $z$ to $y$ to arrange $B(y,x)=0$, preserving the other conditions. Restriction to $x,y,z$ gives
+$$aX^2+bY^2+P(x,y)XY+\lambda(x)[X,Z]=h'I$$
+Use $X=E_{12}+E_{23}$ and $Y=(3h'/P(x,y))E_{21}$. Then $Y^2=0$, and the residual right side for $\lambda(x)[X,Z]$ is a traceless diagonal matrix plus a multiple of $E_{13}$. All such matrices occur since the commutators of $X$ with $E_{21},E_{32},E_{23}$ are $E_{11}-E_{22}$, $E_{22}-E_{33}$ and $E_{13}$ respectively. This proves size $3$ and finishes the reduction.
+\end{proof}
+
+The program \texttt{three\_directions.py} constructs the matrices of Lemma~\ref{lem:three} over $\mathbb Q$ and checks the last case of Theorem~\ref{thm:many} over small prime fields.
+
+{\samepage
+\begin{theorem}\label{pf:many}
+For a free quadric $X_f$ over a global field $F$, with $f\in F\langle x_1,\ldots,x_N\rangle$ of degree at most $2$, we have
+$$D_F(f)=\bigcap_v D_{F_v}(f)$$
+where $v$ runs over all places of $F$.
+\end{theorem}
+\par}
+
+\begin{proof}
+A scalar affine quadratic in any number of variables satisfies the Hasse principle over global fields. Indeed, homogenize and apply~\cite{Voight}. If a nontrivial zero at infinity occurs, use its direction as the first variable. That variable enters linearly with an affine coefficient in the others. A nonzero coefficient function permits an immediate scalar solution. Otherwise omit that variable and repeat in smaller dimension. Affine linear and constant cases are immediate.
+
+If the original equation has no scalar point, there is therefore at least $1$ completion with the same obstruction. In the purely alternating case the size set is unchanged there, by the trace test. In the characteristic-$2$ zero-polar case the odd sizes remain excluded. If the global construction gives every size at least $2$, only size $1$ needs to be tested. Finally an actual reduction by omission of variables works over every completion, so the binary case applies. This proves the claimed equality over all global fields.
+\end{proof}
+
+For the nonsplit conic of Lemma~\ref{lem:norm}, the invertible part of $Z=UV-cI_n$ has dimension divisible by $\ell$ for finite order, and vanishes for infinite order. On the nilpotent part a determinant is a quadratic norm. For finite odd $\ell$ the truncated shift and its conjugate attain size $\ell$. The arrows give the steps of the argument, with auxiliary results in thin boxes, the main theorems in shaded boxes and external results in dashed boxes.
+\begin{center}
+\hypersetup{linkcolor=linkred}
+\begin{tikzpicture}[x=1cm,y=1cm,
+every node/.style={font=\footnotesize,align=center},
+aux/.style={draw,rounded corners=2pt,minimum height=8mm,text width=35mm},
+main/.style={aux,thick,fill=gray!12},
+extnode/.style={aux,draw=citeblue,dashed},
+arr/.style={-{Stealth[length=1.8mm]}}]
+\node[aux] (f) at (0,0) {\hyperref[lem:split]{Split coordinates}};
+\node[aux] (n) at (-2.25,-1.5) {\hyperref[lem:norm]{Norm obstruction}};
+\node[aux] (e) at (2.25,-1.5) {\hyperref[lem:shift]{Shift descent}};
+\node[main] (a) at (0,-3) {\hyperref[pf:A]{Odd sizes}};
+\node[aux] (r) at (-4.5,-3) {\hyperref[prop:rest]{Boundary cases}};
+\node[extnode] (hm) at (4.5,-3) {Hasse-Minkowski\\\cite{Voight}};
+\node[main] (b) at (0,-4.45) {\hyperref[pf:many]{Hasse principle}};
+\foreach \i/\j in {f/n,f/e,n/a,e/a,a/b,r/b,hm/b}
+\draw[arr] (\i)--(\j);
+\end{tikzpicture}
+\end{center}
+The last step uses Hasse-Minkowski for the scalar equation. The reduction to $2$ or $3$ directions extends the binary result to any finite number of generators. In characteristic $2$, Proposition~\ref{prop:two} supplies the binary calculation.
+
+\section{Symmetric matricial points}
+
+There is a different answer if the matrices are required to be symmetric. Here the adjoint is ordinary transpose, with no conjugation of the scalars. For the related problem of realizing a given minimal polynomial by a symmetric matrix see Bender~\cite{Bender}. The odd-degree theorem of Springer also applies in characteristic $2$.
+
+{\samepage
+\begin{lemma}\label{lem:odd}
+An anisotropic quadratic form over a field $F$ remains anisotropic over any finite extension of odd degree.
+\end{lemma}
+\par}
+
+\begin{proof}
+If an anisotropic quadratic form becomes isotropic over a simple extension of odd degree, choose such a degree $d$ minimal and represent an isotropic vector by relatively prime polynomial coordinates of degrees at most $d-1$. Evaluation of the form gives a nonzero polynomial of even degree at most $2d-2$ by anisotropy on the leading coefficients. After division by the minimal polynomial, the quotient has odd degree less than $d$. An irreducible odd-degree factor then gives an isotropic vector in smaller degree because the coordinates have no common factor. A tower of simple steps deals with every odd-degree extension.
+\end{proof}
+
+Now consider a symmetric square root of a scalar matrix. The size is sensitive to the multiplicity of the irreducible quadratic factor.
+
+{\samepage
+\begin{lemma}\label{lem:symroot}
+Let $F$ be a global field of characteristic different from $2$, and let $a\in F^\times$ be a nonsquare. A symmetric square root of $aI$ exists in some size if and only if $a$ is positive at every real place. In that case the sizes are $2\mathbb N$ if $a$ is a sum of $2$ squares in $F$, and $4\mathbb N$ otherwise.
+\end{lemma}
+\par}
+
+\begin{proof}
+The real condition follows from symmetry. Put $E=F(\sqrt a)$. A square root makes the space an $E$-space, so the size is $2r$. Compare the standard dot product with the orthogonal sum on $E^r$ of $r$ copies of the pairing given by the constant coefficient of $xy$ in the basis $1,\sqrt a$. Its Gram determinant in these coordinates is $a^r$. Both pairings make multiplication by $\sqrt a$ self-adjoint. The invertible operator relating them therefore commutes with $E$, so its determinant over $F$ is an $E/F$ norm. A change of basis contributes a square, also a norm. Thus $a^r$ is a norm. For odd $r$ this makes $a$ a norm and hence $-1$ a norm, since $-a$ is the norm of $\sqrt a$. Write $x^2-ay^2=-1$. If $y\ne0$ then $a=(x/y)^2+(1/y)^2$. If $y=0$ then $-1$ is a square and every element is a sum of $2$ squares. Conversely $a=b^2+c^2$ gives the symmetric root with rows $(b,c),(c,-b)$.
+
+For size $4$ write $a=x^2+\delta$ with $\delta\ne0$ a sum of $3$ squares. Over a number field this follows from the quaternion norm theorem~\cite{Voight} for $(-1,-1)$, since $a$ is positive at every real place. Choose one of the $4$ coordinates as $x$ with $x^2\ne a$. In positive characteristic one can take $x=0$, since the ternary sum of squares is isotropic already over the finite constant field and hence contains a hyperbolic plane. In the quaternion algebra $(-1,-1)$ choose a pure quaternion $w$ of norm $\delta$. In the orthogonal complement of $1,w$ choose $j$ of nonzero norm $b$, possible by nondegeneracy. Right multiplication by $j$ maps the plane spanned by $1,w$ onto its orthogonal complement, since $w^2=-\delta$ and $j$ is perpendicular to that plane. The norm in the basis $1,w,j,wj$ is thus $\langle 1,\delta,b,b\delta\rangle$. On each of the $2$ planes the matrix
+$$\begin{pmatrix} x&\delta\\1&-x\end{pmatrix}$$
+is self-adjoint and squares to $aI$. Returning to the standard quaternion basis gives a symmetric square root for the dot product. Direct sums complete the proof.
+\end{proof}
+
+Let $D_F^{\rm sym}(f)$ denote the sizes for transpose-symmetric solutions. Denote the polynomial on scalars by $f_0$ and the rank of its quadratic part by $r$.
+
+{\samepage
+\begin{theorem}[Symmetric points]\label{thm:symmetric}
+Over a global field of characteristic different from $2$, a scalar point gives every symmetric size. Suppose there is no scalar point.
+\begin{enumerate}
+\item If $r=0$, or if $f_0=0$ has no point at some real place, there are no symmetric sizes.
+\item Otherwise for $r=1$ the scalar equation reduces to $x^2=a$ and the exact sizes are those of Lemma~\ref{lem:symroot}.
+\item In all remaining cases every even size occurs, with commuting symmetric matrices. No odd size occurs when $r=2$, or when $r=3$ and the alternating part of $B$ descends to a nonzero form on the quotient by the radical of $Q$.
+\end{enumerate}
+In particular, for every even $n$ the Hasse principle holds for symmetric points in size $n$. It holds in every size for $r\ne3$ and for the indicated ternary case.
+\end{theorem}
+\par}
+
+\begin{proof}
+For symmetric inputs, averaging the equation with its transpose removes all commutators. After an affine change the resulting equation is $\sum_{i=1}^r a_i X_i^2=hI$ with all $a_i,h$ nonzero, since a linear term on the radical or a zero level would give a scalar point. This excludes rank zero. At a real place without a scalar point all the $a_i$ have sign opposite to $h$, which is impossible by positivity of the squares. The rank one case follows from Lemma~\ref{lem:symroot}, since all unused variables in these coordinates may be set to zero. For rank $2$ the averaged equation alone excludes odd sizes by Theorem~\ref{pf:A} with $q=-1$.
+
+For $r\ge2$ choose a binary subspace on which the quadratic form is nonsingular and represents $h$ at all real places. Indeed at each such place choose a first vector with value of the same sign as $h$ and a second making the restriction nonsingular. These open conditions can be met simultaneously by weak approximation. Without real places choose any nonsingular binary restriction. Write the resulting conic as $b x^2+c y^2=h$. Its projective closure is a smooth conic, attached to the quaternion algebra $(b/h,c/h)$, and all ramified places of this algebra are finite~\cite{Voight}. There is at least one such place, since a rational point of the projective conic would give an affine one by parametrization over the infinite field $F$.
+
+At each ramified place $v$ choose a nonsquare which is a sum of $2$ squares in $F_v$. In fact the norms from $F_v[\sqrt{-1}]$ give every element in the split case, all units in the unramified field case and an element of valuation $1$ in the ramified case. A nonsquare unit exists even at dyadic places, for example a unit defining the unramified quadratic extension. By weak approximation of the $2$ coordinates and openness of nonzero square classes, choose one $a=b_1^2+b_2^2\in F$ nonsquare at all these places. The field $F(\sqrt a)$ splits the quaternion algebra, since the local degrees at its ramified places are $2$. Thus it gives an affine point. Embed this field by the size $2$ matrix of Lemma~\ref{lem:symroot}. Its entire image consists of commuting symmetric matrices. Undoing the coordinate changes preserves both properties, so the skew terms vanish and we have solved the original equation.
+
+For the ternary assertion the radical variables disappear because the alternating form descends and the linear term vanishes on the radical. Change coordinates so the skew relation is $[X,Y]=0$. The scalar quadratic form is anisotropic, since a nonsingular isotropic form represents every element. Hence the third square has nonzero coefficient. Complete it by adding a linear combination of $X,Y$ to $Z$, and diagonalize the residual binary form. This gives
+$$[X,Y]=0,\qquad aX^2+bY^2+cZ^2=hI$$
+with all coefficients nonzero. The operator $Z^2$ is central in the generated algebra. An odd size gives a simple composition factor of odd dimension. On it $Z^2$ generates a field $K$ of odd degree and the dimension over $K$ is odd. Thus the value of $Z^2$ is a square in $K$, since otherwise adjoining $Z$ makes the dimension even. Restricting to the commutative $K$-algebra generated by $X,Y$, an odd-dimensional simple constituent gives a field extension of odd degree on which the scalar equation has a point. This contradicts Lemma~\ref{lem:odd}.
+
+Finally the odd-size exclusions just used work over each completion without a scalar point, so scalar descent gives the asserted odd-size Hasse principles in ranks at most $3$. For $r\ge4$, real solubility alone gives a scalar point. Indeed the nonsingular homogenized form in $r+1\ge5$ variables is isotropic at every finite place by the local dimension bound~\cite{Voight}, hence isotropic over $F$ by Hasse-Minkowski. This gives a scalar point as in the proof of Theorem~\ref{pf:many}. At rank one, for $n=2\ (4)$ local solubility forces $a$ to be a sum of $2$ squares at every place, by the determinant argument or because $a$ is locally square. The scalar Hasse principle gives that representation globally. All other even cases follow directly from the real condition and the constructions above.
+\end{proof}
+
+For example $X^2=3I$ over $\mathbb Q$ has symmetric sizes $4\mathbb N$ since $3$ is not a sum of $2$ rational squares, whereas $X^2+Y^2=3I$ has symmetric sizes $2\mathbb N$. The first construction is checked for small inputs by \texttt{symmetric.py}. The only odd sizes left undecided by this argument have scalar rank $3$.
+
+\section{Ternary forms and the radical}
+
+Consider first the ternary equation with equal weights. We seek $3$ symmetric matrices whose squares have scalar sum. Arbitrary unused variables may be present, since they can be set to zero once a suitable restriction is known.
+
+{\samepage
+\begin{proposition}[A ternary symmetric family]\label{prop:threeequal}
+Over a global field of characteristic different from $2$, suppose $a\in F^\times$ is positive at all real places. The equation
+$$X_1^2+X_2^2+X_3^2=aI$$
+has symmetric solutions in every size at least $2$. If $a$ is not a sum of $3$ squares in $F$, it has no commuting solution of odd size. The existence assertion applies to every free quadric admitting this restriction, up to nonzero scaling and affine substitution.
+\end{proposition}
+\par}
+
+\begin{proof}
+By the same dimension argument as above, choose
+$$a=c_1^2+c_2^2+c_3^2+2t^2$$
+over $F$. Indeed the homogenization is nonsingular in $5$ variables and soluble at every real place. On the $i$th coordinate line let $X_i$ act by $c_i$, and on the complementary coordinate plane in increasing coordinate order let it act by
+$$\begin{pmatrix}c_i&t\\ t&-c_i\end{pmatrix}$$
+The square is $c_i^2 I$ plus $t^2$ times the projection onto the complementary plane. These $3$ projections sum to $2I$, proving the size $3$ assertion. Use Theorem~\ref{thm:symmetric} for size $2$, then take direct sums. Any commuting odd-size family would have a simple constituent of odd dimension over the commutative algebra it generates. This gives a scalar point over an odd-degree extension, hence one over $F$ by Lemma~\ref{lem:odd}.
+\end{proof}
+
+For $a=7$ over $\mathbb Q$ take $(c_1,c_2,c_3,t)=(1,2,0,1)$. A scalar point is impossible. Clearing denominators in a primitive solution would give $x^2+y^2+z^2=7w^2$. For even $w$, reduction modulo $4$ forces all $3$ coordinates to be even, and an odd $w$ is impossible modulo $8$. Thus the odd symmetric solutions cannot be obtained from a field of scalars.
+
+We now finish the ternary case with arbitrary square classes. We arrange $2$ square roots on intersecting planes with the same inner product on their common line.
+
+{\samepage
+\begin{lemma}[$2$ planes]\label{lem:twoplanes}
+Let $F$ be a global field of characteristic different from $2$, and $u,v\in F^\times$ positive at every real place. There exist $m,n\in F$ and nonzero $r,s$ such that
+$$u=m^2+r,\qquad v=n^2+s,\qquad \langle r,1,s\rangle\ \text{is similar to}\ \langle 1,1,1\rangle$$
+where similarity allows multiplication of the form by a nonzero scalar in $F$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Write $D=(-1,-1)_F$. We choose $m$ such that $r=u-m^2$ is nonzero, positive at the real places, and both $-r$ and $-rv$ are nonsquares at each finite place where $D$ is division. Only dyadic places can intervene, since the ternary sum of squares is isotropic over a finite field of odd characteristic and a nonsingular zero lifts. For a dyadic completion $K$ the square classes of $m^2-u$ as $m$ varies, omitting zero, are precisely the norm classes from the quadratic algebra $K[T]/(T^2-u)$. Indeed in $x^2-u y^2$ we may arrange $y\ne0$ by a small perturbation, then divide by $y^2$. The norm subgroup has index at most $2$ by the local norm theorem for quadratic extensions~\cite{Voight}.
+
+There are at least $8$ square classes in $K$. To see this let $\varpi$ be a uniformizer and $e$ the valuation of $2$. A unit $1+4b$ with $b$ integral of residue trace $1$ to $\mathbb F_2$ is a nonsquare, since $T^2+T-b$ has no residue root. The unit $1+\varpi^{2e-1}$ and its product with $1+4b$ are nonsquares as well. Indeed a square differing from $1$ by valuation below $2e$ has even valuation of the difference, by writing the square as $(1+t)^2$. The uniformizer gives a third independent class. We can thus avoid the classes of $1$ and $v$ among the norm classes. Weak approximation gives the required $m$, using $m$ near zero at the real places.
+
+Both $r$ and $rv$ are sums of $3$ squares. In fact for each $d$ among these $2$ values the algebra $F[T]/(T^2+d)$ embeds into $D$ by the quadratic embedding criterion \cite[Chapter 14]{Voight}. At a division place it is a field by construction. The image of $T$ is a pure quaternion of norm $d$. Choose vectors $w,z\in F^3$ for the ordinary dot product with
+$$w\cdot w=r,\qquad z\cdot z=rv$$
+We can arrange $s=v-(w\cdot z/r)^2\ne0$. Indeed the affine quadric for $z$ is nonsingular, with a rational point, so its rational points are Zariski dense by projection from that point. Over the algebraic closure a vector of the required nonzero norm can be taken perpendicular to $w$, proving that the excluded locus is proper.
+
+Put $n=w\cdot z/r$ and $t=(w\times z)/r$. Then $t$ is perpendicular to $w$, and $t\cdot t=s$ by the identity for the cross product. The orthogonal basis
+$$rt,\quad w\times t,\quad sw$$
+has Gram matrix $rs\,diag(r,1,s)$. This proves the lemma.
+\end{proof}
+
+{\samepage
+\begin{proposition}[A prescribed diagonal coordinate]\label{prop:weighted}
+Let $a,b,c,h\in F^\times$ with $F$ as in Lemma~\ref{lem:twoplanes}. Suppose that $ax^2+by^2+cz^2=h$ is soluble at every real place. There are symmetric matrices of size $3$ with
+$$aX^2+bY^2+cZ^2=hI$$
+such that $Z$ has $3$ distinct eigenvalues in $F$. In particular, for any skew-symmetric matrix $K$ we can choose a symmetric matrix $W$ with $[Z,W]=K$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Choose parameters with
+$$A=a x^2+c(y^2-d^2),\qquad B=b z^2+c(w^2-d^2),\qquad A+B=h-cd^2$$
+with $A,B$ nonzero, $A/a,B/b$ positive at every real place, and $d,y,w$ pairwise distinct. Indeed the equation is
+$$a x^2+b z^2+c(y^2+w^2-d^2)=h$$
+At each real place choose $d$ so that $h-cd^2$ is a sum of nonzero multiples of $a,b$ by positive squares. For opposite signs this is automatic. For equal signs take $d$ near zero if they have the sign of $h$, and sufficiently large otherwise, since in the latter case $c$ has the sign of $h$. We may first take $y=w=d$ and $x,z$ nonzero, then perturb $y,w$ and adjust $x$ to make $d,y,w$ distinct while retaining the signs. The affine quadric in $x,z,y,w,d$ has a rational point since the terms $c(y^2-d^2)$ already represent every element. Projection from a rational point gives weak approximation on it. In detail, the parametrization and its inverse are defined on dense open subsets, the real points there are dense in the real quadric by smoothness, and weak approximation applies to the parameters. We can avoid the proper closed conditions $AB=0$ and repeated entries even with no real places. Indeed over an algebraic closure one can prescribe $d,y,w$ distinct, freely choose $A$ away from $0,h-cd^2$, and solve for $x,z$.
+
+Use Lemma~\ref{lem:twoplanes} for $u=A/a$, $v=B/b$. In a basis with Gram matrix proportional to $diag(r,1,s)$ take
+$$X=\begin{pmatrix}m&1&0\\r&-m&0\\0&0&x\end{pmatrix},\qquad
+Y=\begin{pmatrix}z&0&0\\0&n&s\\0&1&-n\end{pmatrix},\qquad
+Z=diag(w,d,y)$$
+These matrices are self-adjoint. The squares on the $2$ indicated planes are $uI$ and $vI$. The diagonal entries of the sum are $A+bz^2+cw^2$, $A+B+cd^2$, $ax^2+B+cy^2$, all equal to $h$. Returning to the standard basis gives the desired symmetric matrices. In the displayed basis a skew-adjoint matrix $K$ has zero diagonal. Setting
+$$W_{ii}=0,\qquad W_{ij}=\frac{K_{ij}}{Z_{ii}-Z_{jj}}\quad(i\ne j)$$
+gives a self-adjoint matrix $W$ with $[Z,W]=K$.
+\end{proof}
+
+{\samepage
+\begin{theorem}[The remaining ternary sizes]\label{thm:finishsym}
+Under the hypotheses of Theorem~\ref{thm:symmetric}, suppose $r=3$, there is no scalar point, but there are scalar points at the real places. If the alternating part descends to a nonzero form on the nonsingular quotient, the sizes are precisely the even ones. In every other case the sizes are all $n\ge2$. Consequently for every single affine free quadric over such a global field,
+$$D_F^{\rm sym}(f)=\bigcap_v D_{F_v}^{\rm sym}(f)$$
+where $v$ runs over all places of $F$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Theorem~\ref{thm:symmetric} settles the first case and gives size $2$ in the second. It suffices to construct size $3$. Translate away the linear term and choose a complement of the radical $R$ of the scalar quadratic form. The ternary form there is anisotropic. If the alternating part vanishes, diagonalize and apply Proposition~\ref{prop:weighted}.
+
+Otherwise in the second case there is a nonzero alternating pairing with $R$. If the alternating form restricts nontrivially to $R$, take a pair of radical vectors with pairing one. Lift the ternary space into the orthogonal complement of this pair for the alternating form, by adding suitable multiples of the $2$ vectors. These additions preserve the scalar equation. After solving the diagonalized ternary equation, the remaining skew condition has the shape $[U,W]=K$ for the $2$ free radical matrices, with $K$ skew-symmetric. Take $U$ diagonal with distinct entries and divide off the diagonal differences.
+
+Finally if the alternating form vanishes on $R$ but pairs a radical vector nontrivially with the complement, the coefficient of its matrix $W$ in the commutator equation gives a nonzero linear functional on the ternary space. Use that functional as the coordinate $Z$. Its kernel is a nonsingular plane by anisotropy. Diagonalize there and choose the third direction perpendicular to it for the scalar quadratic form, normalizing its $Z$ coordinate to one. With the other radical matrices zero the remaining equation is $[Z,W]=K$ for a prescribed skew-symmetric $K$ once $X,Y,Z$ are known. Proposition~\ref{prop:weighted} solves both equations. Direct sums finish the size calculation. In the excluded odd-size case the argument of Theorem~\ref{thm:symmetric} works over a completion without a scalar point. Such a completion exists by scalar descent.
+\end{proof}
+
+The program \texttt{planes.py} checks the metric change, both overlapping blocks and the correction by a radical commutator.
+
+\section{Symmetry in characteristic 2}
+
+For a symmetric matrix $Z$ in characteristic $2$ we have $(Z^2)_{ii}=(\sum_j Z_{ij})^2$. Thus the row sums determine the diagonal of $Z^2$, and commutators allow us to adjust the other entries. For minimal and characteristic polynomials in this case see Berhuy~\cite{Berhuy}.
+
+As in Section~$4$, on $W=F^N$ we denote the quadratic part by $B$, the scalar form by $Q(x)=x^tBx$, the polar form by $P=B+B^t$ and the linear part by $l$.
+
+{\samepage
+\begin{theorem}[Symmetric points in characteristic $2$]\label{thm:symtwo}
+Let $F$ be a global field of characteristic $2$. A scalar solution gives every symmetric size. Otherwise the following list is exhaustive.
+\begin{enumerate}
+\item For $P=0$ the sizes are exactly the even ones if $l\ne0$, and there is no size if $l=0$.
+\item For $P\ne0$ put $R_0=\{z\mid Q(z)=0\}$ and let $k$ be its codimension. We have $k=2$ or $3$. The sizes are exactly the even ones, except when $k=3$ and $B(W,R_0)\ne0$, in which case all sizes $n\ge2$ occur.
+\end{enumerate}
+The equality $D_F^{\rm sym}(f)=\bigcap_v D_{F_v}^{\rm sym}(f)$ holds in every case.
+\end{theorem}
+\par}
+
+\begin{proof}
+If $P=0$, the trace argument of Theorem~\ref{thm:many} rules out odd sizes. When $l=0$ the diagonal entries of the equation give sums of values of $Q$ equal to $h$. Since $Q$ is additive, this gives a scalar solution, a contradiction. For $l\ne0$ choose a direction giving a relation $aX^2+eX=hI$ with $e\ne0$. Necessarily $a\ne0$. For $P\ne0$ a scalar translation can first ensure $l\ne0$ and the same argument applies. In either case put $b=e/a$, $t=h/e$ in these coordinates. The symmetric matrix
+$$\begin{pmatrix}t&t\\t&t+b\end{pmatrix}$$
+solves the relation and gives every even size by direct sums.
+
+Suppose $P\ne0$. By Theorem~\ref{thm:many} the space $R_0$ lies in the radical of $P$ and the kernel of $l$. On a complement the homogenized scalar equation in $k+1$ variables is anisotropic. Hence $2\le k\le3$. Indeed any quadratic form in at least $5$ variables over a global function field is isotropic. To see this directly, choose a basis of the field of degree $m$ over $\mathbb F_q(t)$. Take each of $5$ unknowns with polynomial coordinates of degree at most $D$ in the basis. After clearing fixed denominators, the equation gives at most $m(2D+C)$ homogeneous quadratic equations over $\mathbb F_q$ for $5m(D+1)$ coefficients, with $C$ independent of $D$. For large $D$ the Chevalley-Warning theorem gives a nonzero solution. Indeed, summing the product of $1-g^{q-1}$ over the coefficient space for these equations $g=0$ counts the solutions modulo the characteristic. Every monomial has some exponent below $q-1$ and sums to zero.
+
+Choose coordinates $X,Y$ paired by $P$, with pairing one. At $k=3$ take $Z$ along the remaining polar radical in the complement. Subtracting the transpose of the equation gives $[X,Y]=0$. For $k=2$ write $g(X,Y)$ for the scalar polynomial on the complement evaluated at this commuting pair, including the constant. Then $g(X,Y)$ is alternating, since the remaining terms are commutators of symmetric matrices. For an odd size its generalized zero space has odd dimension. Indeed every odd principal minor of an alternating matrix is zero, so the characteristic polynomial has only odd powers. This space is stable under $X,Y$. A simple constituent of odd dimension gives a field of odd degree on which $g$ vanishes. This contradicts Lemma~\ref{lem:odd} applied to the anisotropic homogenization.
+
+At $k=3$ after a translation in the first $2$ coordinates the scalar equation is
+$$a x^2+xy+b y^2+c z^2+e z=h,\qquad c e h\ne0$$
+Here $c\ne0$ by anisotropy. If $e=0$, the restriction of the homogenization to $x,z$ and the homogenizing variable would be a diagonal ternary form. Such a form is isotropic since $[F:F^2]=2$, as follows by comparing the degrees of $F/\mathbb F_q(t)$ and $F^2/\mathbb F_q(t^2)$. If $B(W,R_0)=0$ the unused variables disappear. Replace $Z$ by $Z+\alpha X+\beta Y$ to cancel the coefficients of $[X,Z]$ and $[Y,Z]$ using $c\ne0$. Thus $cZ^2+eZ$ equals a polynomial in the commuting $X,Y$ and is central. On an odd-dimensional simple constituent the central operator generates a field of odd degree. The remaining dimension is odd, so the quadratic equation for $Z$ over that field must have a scalar root, since an irreducible quadratic would force even dimension. Taking a simple constituent of odd dimension for $X,Y$ over that field gives the same odd-degree contradiction as before.
+
+It remains to construct size $3$ when $k=3$ and $B(W,R_0)\ne0$. We first make the discrepancy of the equation alternating. Write
+$$X=diag(x_1,x_2,x_1+x_2),\qquad
+Y=diag(y_1,y_2,y_1+y_2),\qquad x_1 y_2+x_2 y_1=h$$
+The diagonal $(g_i)$ of $hI+aX^2+XY+bY^2$ has sum zero. For arbitrary row sums $t_i$ with $\sum t_i=0$ choose a symmetric $Z$ having these row sums and diagonal
+$$Z_{ii}=(g_i+c t_i^2)/e$$
+Indeed the required off-diagonal row sums add to zero, so one off-diagonal entry is free and the other $2$ are determined. As $(Z^2)_{ii}=t_i^2$, the discrepancy has zero diagonal and is symmetric. Commutator terms with $Z$ do not affect this conclusion.
+
+For any symmetric $3$ by $3$ matrix $H$ of minimal polynomial degree $3$, the map $U\to [H,U]$ from symmetric to alternating matrices is onto. Its kernel consists of the polynomials in $H$ by cyclicity, so the rank is $6-3=3$. If $B$ restricts nontrivially to $R_0$, choose a pair of radical directions with pairing one and make the complement orthogonal to them for $B$ by adjusting the lifts. Since these directions annihilate $P$, it suffices to kill the pairings on one side. Their commutator now absorbs the discrepancy, using a diagonal $H$ with distinct entries.
+
+Otherwise choose one radical variable $U$ with commutator $[H,U]$, where $H=\alpha X+\beta Y+\gamma Z$ is a nonzero formal linear combination. If $\gamma=0$ we can choose $X,Y$ to make $H$ have distinct entries. Indeed the $2$ by $2$ matrix with rows $(x_1,x_2),(y_1,y_2)$ of determinant $h$ can be chosen to send the row $(\alpha,\beta)$ under right multiplication to any row with $2$ distinct nonzero entries.
+
+For $\gamma\ne0$ take $t=T(1,1,0)$ and set $Z_{12}=0$. The prescribed diagonal and row sums give the coefficient $Z_2$ of $T^2$ in $Z$. With $a_0=c/e$ we obtain
+$$
+Z_2=a_0\begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix},\qquad
+\det(e_1,Z_2e_1,Z_2^2e_1)=a_0^3
+$$
+Thus the coefficient of $T^6$ in $\det(e_1,He_1,H^2e_1)$ is $(\gamma c/e)^3\ne0$. Since $F$ is infinite, some $T\in F$ makes $e_1$ cyclic for $H$. This completes the construction. The program \texttt{planes.py} checks this determinant and both commutator constructions over a finite field.
+
+Finally take a completion with no scalar point, which exists by scalar descent. The zero-polar arguments still apply there. In the other cases the polar pair remains nonsingular and, for $k=3$, the third direction still has nonzero quadratic value. Thus on the same complement the homogenization remains anisotropic, since without a local scalar point the affine-line argument of Theorem~\ref{thm:many} forces any zero at infinity into the polar radical of the quadratic part. The exclusions of odd sizes persist at that completion, proving the Hasse assertion.
+\end{proof}
+
+\section{The Hasse principle for central powers}
+By a separable conic we mean the case $ab(ab+\kappa^2)h\ne0$ of Section 2, or its characteristic-$2$ counterpart with $ah^\prime AA^\prime\ne0$ from Proposition~\ref{prop:two}. Thus $U=X+sY$ and $V=X+s^\prime Y$ in translated coordinates, with $s^\prime=-s$ outside characteristic $2$. Let $L=F(s)$ and suppose $q$ has finite order $\ell$. In the split presentation $VU-qUV=c(1-q)I$ the powers $U^\ell,V^\ell$ are central. Induction gives
+$$VU^j=q^jU^j V+c(1-q^j)U^{j-1},\qquad V^j U=q^jU V^j+c(1-q^j)V^{j-1}$$
+We prescribe values $u,v\in L$ independently if $L=F$, and require $v=\sigma(u)$ for the nontrivial automorphism $\sigma$ if $L/F$ is quadratic. Denote the resulting set of sizes by $D_F(f;u,v)$ and impose the same conditions by scalar extension at every completion.
+
+For odd $\ell$ the pairings give an intrinsic description of the span of the $2$ central coordinates. We also write $U,V$ for the linear generators over $L$. Let $W$ be the space of linear coordinates on the translated conic and put
+$$K_j=\bigcap_{i=1}^{j-1}\ker D_i\subset W^{\otimes j}$$
+where $D_i$ applies the cap to positions $i,i+1$. Thus $K_1=W$. Use the cup and cap of Section 1 with $E$ the matrix of the translated quadratic part. Their construction works also in characteristic $2$ here, since the relation in $U,V$ has both coefficients nonzero and the same normal form proof applies. Write $C_i$ for insertion of the cup at positions $i,i+1$.
+
+{\samepage
+\begin{theorem}[Central powers from pairings]\label{th:powers}
+Let $m=\ell$ be odd, so $m\ge3$. The matrix $T_{m-1}$ of Section~$2$ has a one-dimensional kernel. For any generator $v$ of this kernel we have $v_{m-i}=-v_i$. Multiplication $\mu$ of the coordinates in $A(f)$ gives an exact sequence of $G^+(f)$-comodules
+$$0\longrightarrow K_{m-2}\ \xrightarrow{\ \sum_i v_i C_i\ }\ K_m\ \xrightarrow{\ \mu\ }\ Z_m\longrightarrow 0$$
+where $Z_m$ is central of dimension $2$ and $L\otimes_F Z_m=LU^m+LV^m$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Work over $L$. In the basis $U,V$ we can scale the cup to $U\otimes V-q^{-1}V\otimes U$ and the cap by the inverse factor. Thus $\delta=-(q+q^{-1})$. The kernel recurrence with $v_0=v_m=0$ has the solution
+$$v_i=\frac{q^i-q^{-i}}{q-q^{-1}},\qquad 1\le i<m$$
+It is determined by $v_1=1$, hence defined over $F$. All its entries are nonzero since $m$ is odd, and $v_{m-i}=-v_i$. On $K_{m-2}$ the composition $D_i C_j$ is exactly $(T_{m-1})_{ij}$ times the identity, since disjoint positions give zero. Consequently $R=\sum_i v_i C_i$ takes values in $K_m$. Each cup multiplies to the same scalar in the conic algebra. Since $m$ is odd, the terms cancel in pairs in $\sum_i v_i$, giving $\mu R=0$.
+
+For a word $w$ in $U,V$ let $l(w)$ count pairs in which a $V$ precedes a $U$. In $K_j$ the coefficient of a word containing $VU$ is $q$ times that for $UV$ in the same positions, by the cap equation. Thus a basis is given by
+$$w_j(r)=\sum_{\# V=r}q^{l(w)}w,\qquad 0\le r\le j$$
+where the sum runs over tensor words of length $j$. For $0\le r\le m-2$ the vector $Rw_{m-2}(r)$ is a multiple of $w_m(r+1)$. Its coefficient at $U^{m-1-r}V^{r+1}$ is $v_{m-1-r}$ with our scaled cup, since the cup must straddle the unique change of letter. This proves injectivity and accounts for all mixed basis vectors of $K_m$.
+
+The $2$ remaining words multiply to $U^m,V^m$, independent by the normal form and central by the commutation formulas. All maps with the original cup are defined over $F$ and intertwine the coaction. Exactness descends by scalar extension, with $Z_m=\mu(K_m)$.
+\end{proof}
+
+In the basis $U,V$, let $u$ be the coaction matrix. On $U^m,V^m$ the matrix is $(u_{ij}^m)$. Indeed only the pure words survive in the quotient. In these split coordinates we recognize the comodule associated with the quantum Frobenius map of Lusztig~\cite{Lusztig}. Over $\mathbb C$ this is the quotient representation of Kondratowicz and Podle\'s~\cite{KP} for $SL_q(2)$. Here multiplication realizes the quotient inside the center of the affine conic over the ground field. The program \texttt{cups.py} checks the cup map and multiplication in small odd orders.
+
+How does the rotation sign enter this calculation? Allow either parity of $\ell$. Suppose $2\ne0$ in $F$ and $G_{d-1}$ is the first singular Gram matrix. Write $\mu_j$ for multiplication on $K_j$, with $K_0=F$ and $\mu_0(1)=1$. Take $v\in\ker T_{d-1}$ with $v_1=1$ and put $v_0=v_d=0$. The recurrence gives $v_i=(-1)^{i-1}\Delta_{i-1}$ for $1\le i<d$, so none of these entries vanish. Reversal preserves the kernel line and squares to the identity. Its eigenvalue is $v_{d-1}$, which by Lemma~\ref{lem:rotation} is $\lambda^{-1}=\lambda$. Thus
+$$v_{d-i}=\lambda v_i,\qquad (2+\delta)\sum_{i=1}^{d-1}v_i=1+\lambda$$
+where the second equality follows by summing $v_{i-1}+\delta v_i+v_{i+1}=0$. Since the original cup multiplies to $h$, the map $R=\sum_i v_i C_i$ from $K_{d-2}$ to $K_d$ satisfies
+$$\mu_d R=\frac{h(1+\lambda)}{2+\delta}\,\mu_{d-2}$$
+Here $2+\delta=-(q-1)^2/q\ne0$. Already the word $U^{d-2}$ over $L$ shows that $\mu_{d-2}\ne0$.
+
+In fact $\mu_{d-2}$ is injective. Put $j=d-2$. By the normal form in Proposition~\ref{pr:conicgroup}, the kernel of $W^{\otimes j}\to\operatorname{gr}_j A(f)$ is the sum of the cup images. The projector $p_j$ kills these images and fixes $K_j$. Thus even the leading term of the product determines a tensor in $K_j$.
+
+As in the proof of Theorem~\ref{th:powers}, the nonzero entries of $v$ give all the mixed basis vectors of $K_d$ in the image of $R$ over $L$. For $\lambda=1$ their products are linearly independent and have degree at most $d-2$, while the $2$ pure products are independent in degree $d$. For $\lambda=-1$ every mixed product vanishes. We have therefore proved
+$$\operatorname{rank}\mu_d=\begin{cases}2&\text{if }\lambda=-1\\d+1&\text{if }\lambda=1\end{cases}$$
+In the first case $d=\ell$ is odd and the image is exactly $Z_d$. Thus, in the absence of scalar points, the same sign detects the first odd size and the drop to the $2$ central powers. The sign test concerns degree $d$. Indeed for $q\ne-1$ we have $\lambda=-q^d$ by the calculation in Theorem~\ref{th:rotation}, so for $\lambda=1$ the powers of degree $\ell=2d$ are still central.
+
+Define $B_{u,v}$ over $F$ by adjoining $U^\ell=uI$, $V^\ell=vI$ to the coordinate algebra $A(f)$ of the free conic. For a quadratic extension put $P=U^\ell-u$, $Q=V^\ell-v$. Adjoin the $2$ invariant relations $P+Q$ and $sP+s'Q$ over $F$. Since $s\ne s'$, base change recovers the $2$ original relations. The algebra after extension to $L$ is spanned by $U^i V^j$ with $0\le i,j<\ell$, by using the commutation relation to move $V$ to the right. Thus its dimension is at most $\ell^2$. Write $Z=UV-c$. Using $UZ=q^{-1}ZU$ gives
+$$U^jV^j=\prod_{k=0}^{j-1}(c+q^{-k}Z),\qquad uv=c^\ell-(-Z)^\ell$$
+The second identity follows because $q$ has order $\ell$.
+
+{\samepage
+\begin{lemma}[Off the discriminant]\label{lem:Az}
+If $uv\ne c^\ell$, then $B_{u,v}$ is central simple of degree $\ell$. Its representations of any fixed admissible dimension form one simultaneous conjugacy class over $F$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Over an algebraic closure suppose first $u\ne0$. Choose $z$ with $(-z)^\ell=c^\ell-uv$. Set $Ze_i=q^iz e_i$ for $0\le i<\ell$. Make $U$ shift up with last step $Ue_{\ell-1}=ue_0$ and define $V=U^{-1}(c+Z)$. Then $U^{-1}ZU=qZ$, giving the relation. The product identity gives $V^\ell=v$ because $U^\ell=u\ne0$. The eigenvalues of $Z$ are distinct, hence interpolation and the cyclic shift generate the full matrix algebra. When $u=0$, $v\ne0$, exchange $U,V$ and replace $q$ by $q^{-1}$ in the commutation relation. When both are zero use Lemma~\ref{lem:shift} over the algebraic closure. The dimension bound shows each surjection onto the matrix algebra is an isomorphism. Thus $B_{u,v}$ becomes a full matrix algebra after scalar extension, so it is central simple over $F$ by~\cite{GS}.
+
+Write $B_{u,v}=M_t(D)$ with $D$ a central division algebra of degree $j=\operatorname{ind}(B_{u,v})$. Then $tj=\ell$ and its unique simple left module up to isomorphism is $D^t$ of dimension $tj^2=\ell j$ over $F$. Every finite-dimensional module is a sum of these. Indeed the diagonal matrix units cut out copies of the same left $D$-vector space, identified by the off-diagonal units. A basis in the first copy gives the decomposition. Isomorphism of representations is precisely simultaneous conjugation.
+\end{proof}
+
+On the discriminant $uv=c^\ell$, the element $Z$ becomes nilpotent. The possible simple dimensions now depend on the Galois action on the scalar points.
+
+{\samepage
+\begin{lemma}[On the discriminant]\label{lem:rad}
+If $uv=c^\ell$, let $H_{u,v}$ be the image of the absolute Galois group of $F$ acting on the geometric scalar solutions. This image is cyclic and every simple $B_{u,v}$-module has dimension $|H_{u,v}|$.
+\end{lemma}
+\par}
+
+\begin{proof}
+Over $L$ the $2$-sided ideal generated by $Z$ has $\ell$th power zero, since $Z$ commutes up to scalars with both generators and $Z^\ell=0$. It descends because $\sigma Z=qZ$ in the nonsplit case. Indeed any conjugation-stable subspace is the scalar extension of its fixed part by the decomposition in Lemma~\ref{lem:norm} or Proposition~\ref{prop:two}. A nilpotent $2$-sided ideal kills every simple module, since its image on a simple module is either zero or the entire module.
+
+The quotient over $L$ is $L[U]/(U^\ell-u)$ with $V=c/U$, as $uv=c^\ell\ne0$. It is finite \'etale since $\ell$ is invertible. Its descended quotient is a finite product of separable extensions, whose degrees are the orbit lengths on scalar points. To see this, split the polynomial over a finite Galois extension and take invariants in the product of the resulting copies of that extension. On each orbit, an invariant family is determined by its value at one coordinate, fixed by the stabilizer of that coordinate.
+
+In $U$-coordinates the $\ell$ geometric points have the form $t,q t,\ldots,q^{\ell-1}t$ with $t^\ell=u$. If $g$ fixes $s$, the action sends $t$ to $g(t)$ and fixes $q$. If $g(s)=s'$, it sends $t$ to $c/g(t)$ because the $2$ coordinates are exchanged. As $g(q)=q^{-1}$ in the second case, both actions commute with $t\to qt$. The permutations commuting with this full cycle are its powers, since the image of one point determines such a permutation. The image $H_{u,v}$ acts freely and all its orbits have size $|H_{u,v}|$. This proves the assertion.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:C}
+For a separable conic with $\ell<\infty$ prescribe $U^\ell=uI$ and $V^\ell=vI$ as above. The admissible sizes are precisely the positive multiples of $\ell\operatorname{ind}(B_{u,v})$ when $uv\ne c^\ell$ and of $|H_{u,v}|$ when $uv=c^\ell$. Over a global field they are exactly the sizes admissible at every completion.
+\end{theorem}
+\par}
+
+\begin{proof}
+In the first case Lemma~\ref{lem:Az} gives exactly the multiples of $\ell\operatorname{ind}(B_{u,v})$. In the second case composition series and direct sums of simple modules give exactly the multiples of $|H_{u,v}|$ by Lemma~\ref{lem:rad}.
+
+For a global field the Brauer class off the discriminant injects under localization into the direct sum of the local Brauer groups. The period equals the index both locally and globally by~\cite{Poonen}. Taking orders gives
+$$\operatorname{ind}(B_{u,v}) =\operatorname{lcm}_{w}\operatorname{ind}(B_{u,v}\otimes_F F_w)$$
+On the discriminant each local permutation image is a subgroup of $H_{u,v}$, by restriction to a decomposition group. The finite Galois extension fixed by the kernel of the permutation action is cyclic. Chebotarev~\cite{Neukirch,Rosen} gives an unramified place whose Frobenius generates that group. At that place the entire image occurs. With the trivial group every place suffices. In both cases the least common multiple of local minimal sizes equals the global minimal size.
+\end{proof}
+
+At $(u,v)=(0,0)$ the off-discriminant formula admits a particularly simple test. If $s\in F$ or $\ell$ is odd, the minimum size is $\ell$. Otherwise it is $\ell$ if $2c$ is a norm and $2\ell$ if $2c$ is not. Indeed a size-$\ell$ solution over $F$ would become isomorphic to the shift over $L$ by Lemma~\ref{lem:Az}, so the descent test of Lemma~\ref{lem:shift} is necessary. Restriction of scalars of the $L$-module gives size $2\ell$ in every nonsplit case. The program \texttt{shift\_descent.py} checks the descent of the shift and the orbit lengths on the discriminant over finite fields.
+
+For the free conic $-x^2-3y^2-[x,y]=1$ over $\mathbb Q$ we have $s^2=-3$ and $q=(1-s)/(1+s)$ is a primitive cube root of unity. No scalar solution exists over $\mathbb R$. Thus every size $n\ge2$ occurs over $\mathbb Q$. To get a rational pair of size $3$, apply Lemma~\ref{lem:shift} using the fixed vectors of $J/d_2$ given by
+$$e_0+e_2/d_2,\quad s(e_0-e_2/d_2),\quad e_1$$
+In this basis the pair is
+$$
+X=\begin{pmatrix}0&0&-3/4\\0&0&-1/4\\1&0&0\end{pmatrix},\quad Y=\begin{pmatrix}0&0&1/4\\0&0&-1/4\\0&1&0\end{pmatrix}
+$$
+where $X=(U+V)/2$ and $Y=(U-V)/(2s)$. The program \texttt{conics\_check.py} verifies the equation, the vanishing of the central cubes and generation of $M_3(\mathbb Q)$.
+
+Removing the commutator leaves exactly the even sizes, since then $q=-1$. For that symmetric equation the fiber $u=v=0$ has minimal size $4$ because $2c=-2$ is not a norm from $\mathbb Q(\sqrt{-3})$.
+
+Over $\mathbb Q$ the only possible odd finite order here is $3$. Indeed a primitive root of order $\ell$ has degree $\varphi(\ell)\le2$ since it belongs to $L$. For odd $\ell>1$ the only possibility is $3$ by the prime factorization formula for Euler's function. Thus for $aX^2+bY^2+\kappa[X,Y]=hI_n$ with $ab(ab+\kappa^2)h\ne0$ and no scalar point over $\mathbb Q$, size $3$ occurs exactly when
+$$3\kappa^2=ab$$
+This is $q+q^{-1}=-1$ in Lemma~\ref{lem:split}. It decides every odd size greater than one at once.
+
+\section{Central simple targets}
+
+What happens if we look for points of $X_f$ in a form of $M_n(F)$? For instance, Arala, Getz, Hou, Hsu, Li and Wang~\cite{Arala} count integral solutions of $x_1^2\pm\ldots\pm x_N^2=0$ in a quaternion division algebra. Here we ask when a separable conic admits a point in a given central simple algebra.
+
+Write $A=M_k(D)$ with $D$ a central division algebra of degree $d$ over $F$, and $n=kd=\deg A$. Here $k$ counts rows over $D$, whereas $n$ counts rows over a splitting field. All algebra maps are unital. The general embedding and module criteria are classical~\cite{SYY,Yu}. Our local question asks for solutions of the equations, so that a map from a product of fields may kill some of its factors.
+
+{\samepage
+\begin{lemma}\label{lem:target}
+Let $B$ be a central simple $F$-algebra of degree $b$. There is an $F$-algebra map $B\to A$ precisely when
+$$b\operatorname{ind}(B\otimes_F A^{\rm opp})\mid n$$
+For a finite field extension $E/F$, there is an embedding $E\to A$ precisely when $[E:F]\operatorname{ind}(A_E)\mid n$, where $A_E=A\otimes_F E$.
+\end{lemma}
+\par}
+
+\begin{proof}
+A left $B$-action on the right $D$-space $D^k$ is a module over $B\otimes_F D^{\rm opp}$ of $F$-dimension $nd$. Conversely any such module restricts to a right $D$-space of dimension $k$ and yields the required map. The simple module dimension is $bd$ times the index of the tensor product, as in Lemma~\ref{lem:Az}. With $E$ in place of $B$ the simple dimension over $E$ is $d\operatorname{ind}(A_E)$. Multiplication by $[E:F]$ gives the second test.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:D}
+Let $A=M_k(D)$ be central simple of degree $n=kd$, where $D$ is a division algebra of degree $d$. Consider a separable conic with no conditions on the central powers. For odd $d$ prime to $\ell$ whenever $\ell$ is finite, the criterion for solubility in $A$ is $k\in D_F(f)$. Over a global field, even $n$ always gives a commuting solution.
+\end{theorem}
+\par}
+
+\begin{proof}
+First suppose the index $d$ is odd. A size-$k$ point over $F$ gives a point over $A$ by entrywise inclusion. For the converse assume there is no scalar point, and $k$ is odd since every even size already occurs. Regard the given pair as acting by left multiplication on $D^k$ over $F$, a vector space of dimension $kd^2$. Extend scalars to $L$ as in Lemma~\ref{lem:norm}. The nilpotent part of $Z$ has even dimension, so its invertible part has positive odd dimension $r$, with $\ell$ finite, odd and dividing $r$. Moreover this part is conjugation stable and a right $D\otimes_F L$-module. Its fixed space is a right $D$-space and has $F$-dimension $r$ by descent. Consequently $d^2\mid r$. When $(d,\ell)=1$ this forces $kd^2\ge r\ge\ell d^2$, so $k\ge\ell$. This is exactly the threshold for a size-$k$ point. The argument also excludes every infinite or even order in this odd-size case.
+
+Now let $F$ be global and $n$ even. The scalar obstruction is measured by the quadratic cyclic algebra $C=(L/F,c)$, with $L$ the quadratic splitting field of the isotropic directions. The case of a scalar point is immediate, so we can assume $L$ is a field. In the presentation $C=L\oplus Lw$, $w^2=c$, $wx=\sigma(x)w$ for $x\in L$, extension to $L$ gives a matrix algebra by the $2$ diagonal embeddings and the weighted swap. Over $F$ it splits precisely when $c$ is a norm. Indeed a split $2$-dimensional representation is a $1$-dimensional $L$-space and $w$ acts by multiplication by a scalar followed by $\sigma$, with square the norm of the scalar. Conversely such an operator supplies a representation. The same criterion holds after extension of scalars, with a split quadratic algebra giving a scalar solution automatically.
+
+Choose a separable quadratic extension $E/F$ which stays a field at each place where $A$ or $C$ has nonzero invariant. There are only finitely many by~\cite{Poonen}. By weak approximation one can prescribe a radicand of valuation $1$ at each of the indicated finite places and negative sign at the indicated real places in characteristic different from $2$. In characteristic $2$ prescribe valuation $-1$ for the right side of an Artin-Schreier equation $z^2-z=t$. A pole of $z^2-z$ has even order. An extra finite place can be included to guarantee a field extension. Each nonzero local invariant doubles over $E$ by~\cite{Poonen}. Thus $C_E$ splits and $\operatorname{ind}(A_E)$ divides $n/2$, since every local invariant of $A$ is killed by $n$ and the index is the least common multiple of the local indices. By Lemma~\ref{lem:target}, $E$ embeds in $A$. A scalar solution over $E$ therefore gives a commuting solution in $A$.
+\end{proof}
+
+For odd $n$ the common factors of $d$ and $\ell$ matter. We first determine which Brauer classes occur among the central fibers.
+
+{\samepage
+\begin{theorem}[Realization of fiber classes]\label{thm:realize}
+Assume the nonsplit separable conic case, with $\ell$ finite and odd. If $F$ is global or a completion of a global field then every $\alpha\in\operatorname{Br}(F)[\ell]$ is the class of an off-discriminant fiber $B_{u,\sigma u}$ with $u\in L^\times$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Write $\sigma$ for the generator of ${Gal}(L/F)$, so $\sigma q=q^{-1}$. First suppose $F$ is global or nonarchimedean local. Choose $a\in F^\times$ of sufficiently negative valuation, prime to $\ell$, at each place supporting a nonzero invariant of $\alpha$, adding an auxiliary finite place if necessary to make the list nonempty. This is possible by weak approximation. There are no archimedean places on the list because $\ell$ is odd. For $\lambda=a^2-c^\ell$, the valuation at the chosen places is twice that of $a$. It remains prime to $\ell$ over $L$, since the ramification indices divide $2$. Hence $M=L(\sqrt[\ell]{\lambda})$ has degree $\ell$ globally over $L$ and locally at every indicated place of $L$, by the valuation of the root. It is cyclic since $q\in L$. The local invariant formula and Brauer reciprocity show that $\alpha_L$ is split by $M$.
+
+For $w\in L^\times$ let $S(w)$ be the Brauer class of the symbol
+$$U^\ell=w,\qquad Z^\ell=\lambda,\qquad ZU=qUZ$$
+The cyclic relative Brauer group theorem~\cite{GS} identifies $w\to S(w)$ as a surjective homomorphism onto the classes split by $M$. Here $Z$ generates $M$ and conjugation by $U$ sends $Z$ to $q^{-1}Z$. Conjugation of coefficients gives $\sigma S(w)=-S(\sigma w)$, since inverting the commutation parameter gives the opposite algebra. Choose $w$ with $2S(w)=\alpha_L$, possible because $\ell$ is odd. In particular $S(w)$ is fixed by $\sigma$, as division by $2$ is unique on $\ell$-torsion. Put
+$$u=aw/\sigma(w),\qquad v=\sigma u,\qquad uv=a^2$$
+Since $S(a)$ is anti-invariant and $S(w)$ invariant, we need to check the contribution of $a$. In general $S(a)$ need not vanish for an arbitrary $\lambda$. Here it vanishes because $\lambda=a^2-c^\ell$. Indeed the norm of $Z+c$ from $M$ to $L$ is $c^\ell+\lambda=a^2$. Thus $2S(a)=0$ and $S(a)=0$. Consequently
+$$S(u)=S(a)+S(w)-S(\sigma w)=2S(w)=\alpha_L$$
+In the fiber, $Z=UV-c$ satisfies $Z^\ell=uv-c^\ell=\lambda$ and $V=U^{-1}(c+Z)$. Hence its class over $L$ is exactly $S(u)$. Restriction to the quadratic extension is injective on odd torsion, since a class split by that extension has index dividing $2$. This proves the claim. At a real place the only class in question is zero and any $u$ with $u\sigma u\ne c^\ell$ suffices by odd degree.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:odd}
+Let $F$ be global, $A=M_k(D)$ of odd degree $n=kd$ and $D$ a central division algebra of degree $d$. Suppose a separable conic has no scalar point. Put $S=\{w\mid 1\notin D_{F_w}(f)\}$ and $d_w=\operatorname{ind}(A\otimes_F F_w)$. Infinite or even $\ell$ rules out a solution in $A$ and at every $w\in S$. For finite odd $\ell$ there is a solution in $A$ exactly when $n\ge\operatorname{lcm}(\ell,d)$, and there are solutions in all localizations exactly when $n\ge\max_{w\in S}\operatorname{lcm}(\ell,d_w)$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Suppose $F$ is global or local, $n=kd$ is odd, and the scalar point is obstructed. If $\ell$ is even or infinite the preceding odd-index argument excludes a solution. For finite odd $\ell$ let $g=\gcd(d,\ell)$. The invertible summand in that argument has dimension $j d^2$ over $F$, for a positive odd integer $j\le k$. On the corresponding right $D$-space, the $2$ generators act in $M_j(D)$. Over a splitting field containing $L$ they therefore give matrices of size $jd$ with $Z$ invertible. The determinant argument on this summand yields $\ell\mid jd$, so $k\ge\ell/g$.
+
+We construct a solution of size $k_0=\ell/g$ over $D$. Write $d=d_1d_0$ with $d_1$ supported on the primes dividing $\ell$ and $\gcd(d_0,\ell)=1$, and put $e=d_1/g$. Choose a separable extension $E/F$ of degree $e$ of full local degree at every place where $D$ is ramified. For $e=1$ use $F$. Otherwise choose a monic polynomial Eisenstein at all those finite places by weak approximation, including a nonzero linear coefficient to ensure separability. There are no real ramified places for odd $d$. For a nonarchimedean local field the same construction uses its one valuation. In the global case a nontrivial $D$ has at least $1$ ramified place. Thus
+$$\operatorname{ind}D_E=d/e=g d_0$$
+by multiplying local invariants by $e$ and taking the least common multiple of their orders. The quadratic splitting field of the isotropic directions stays quadratic over $E$ by oddness. By Theorem~\ref{thm:realize} over $E$ choose a degree-$\ell$ fiber $B$ whose class equals the part of $[D_E]$ supported on the primes dividing $\ell$. This part has order $g\mid\ell$. Then $B\otimes_E D_E^{\rm opp}$ has index $d_0$ and degree $\ell d$. A simple module, regarded over $F$, has dimension
+$$e\ell d d_0=(\ell/g)d^2$$
+It is a right $D$-space of rank $k_0$ with a commuting left $B$-action. The images of the conic generators over $E$ therefore solve the original equation in $M_{k_0}(D)$. Any larger odd rank follows by adjoining the elementary $2$-dimensional blocks. If $F$ is real then $d=1$ and the original shift already suffices.
+
+Applying the same criterion locally, with $d_w$ in place of $d$, gives the stated tests because $d\ell/g=\operatorname{lcm}(d,\ell)$. The set of obstructed places is finite and nonempty by the quadratic cyclic algebra criterion and reciprocity.
+\end{proof}
+
+The $2$ thresholds can differ if all ramified places lie outside $S$.
+
+{\samepage
+\begin{corollary}
+Let $F$ be global. For any separable conic with no scalar point and with finite odd $\ell$, and every odd $d\ge\ell$ coprime to $\ell$, there are infinitely many pairwise nonisomorphic central division $F$-algebras of degree $d$ admitting solutions at every completion but none over $F$.
+\end{corollary}
+\par}
+
+\begin{proof}
+The scalar obstruction is nonzero at only finitely many places by the cyclic algebra description. Choose any $2$ other finite places and prescribe invariants $1/d,-1/d$ there and zero everywhere else. Brauer reciprocity and period-index equality~\cite{Poonen} give a division algebra of degree $d$. At the $2$ chosen places there are scalar points. Elsewhere the algebra splits, and $d$ is an admissible size. Globally $k=1$ excludes a solution by the \hyperref[pf:D]{odd-index criterion}. Varying the $2$ places changes the Brauer class.
+\end{proof}
+
+For $-X^2-3Y^2-[X,Y]=I$ one may use degree $5$, with invariants $1/5$ at $7$ and $-1/5$ at $13$. Indeed $-3$ is a nonzero square modulo both primes and hence a square in both completions by Hensel lifting. The scalar form splits there, while the global obstruction is visible over $\mathbb R$. This example uses just the original free conic equation.
+
+The fixed-power case admits a different exact test, including when $d$ and $\ell$ share factors.
+
+{\samepage
+\begin{theorem}\label{thm:fibertarget}
+For a separable conic with $\ell$ finite and $u,v$ as in Section~$8$, solutions with prescribed powers exist in $A$ precisely under the following conditions.
+\begin{enumerate}
+\item If $uv\ne c^\ell$, then $\ell\operatorname{ind}(B_{u,v}\otimes_F A^{\rm opp})\mid n$. Over a global field this is equivalent to existence at every completion.
+\item If $uv=c^\ell$, put $h_0=|H_{u,v}|$ and let $E$ be the cyclic field fixed by the kernel of the action on geometric scalar solutions. Then $h_0\operatorname{ind}(A_E)\mid n$. Over a global field existence at every completion is equivalent to the weaker test $h_0\mid n$.
+\end{enumerate}
+\end{theorem}
+\par}
+
+\begin{proof}
+In the first case apply Lemmas~\ref{lem:Az} and \ref{lem:target}, then take the least common multiple of local indices. In the second case Lemma~\ref{lem:rad} identifies the quotient by a nilpotent ideal with a product of copies of $E$, since the stabilizer of each geometric point is exactly the kernel of the action. Tensoring by $D^{\rm opp}$ keeps that ideal nilpotent. All simple modules of the tensor product therefore have the same $F$-dimension $h_0d\operatorname{ind}(A_E)$. Composition series give necessity and direct sums give sufficiency, as in Lemma~\ref{lem:target}.
+
+At a place $w$ all local factors of $E$ have the same degree $h_w$ over $F_w$, since $E/F$ is Galois. The local index upon restriction is $d_w/\gcd(d_w,h_w)$ by multiplication of invariants. Thus the test at $w$ is $\operatorname{lcm}(h_w,d_w)\mid n$, equivalent to $h_w\mid n$. Chebotarev gives $\operatorname{lcm}_w h_w=h_0$ as in Section 8.
+\end{proof}
+
+For instance take $X^2-Y^2=I$, $U=X+Y$, $V=X-Y$, $u=7$, $v=1/7$ over $\mathbb Q$. Then $q=-1$, $\ell=2$, $c=1$ and $E=\mathbb Q(\sqrt7)$. Let $A$ be the quaternion algebra ramified exactly at $2$ and infinity. Here $h_0=n=2$, but $A_E$ remains nonsplit at the real places, so the global divisibility test fails. A local map from a split scalar quotient may project onto one factor, which explains the distinction from requiring an injective map of the entire local \'etale algebra~\cite{SYY}.
+
+For prescribed central powers the same coordinates lead to $2$ types of fibers. The matrix fibers involve Brauer classes, while the cyclic fibers involve the Galois action on scalar points. The arrows summarize the argument with the same conventions as in Section 4.
+\begin{center}
+\hypersetup{linkcolor=linkred}
+\begin{tikzpicture}[x=1cm,y=1cm,
+every node/.style={font=\footnotesize,align=center},
+aux/.style={draw,rounded corners=2pt,minimum height=8mm,text width=35mm},
+main/.style={aux,thick,fill=gray!12},
+extnode/.style={aux,draw=citeblue,dashed},
+arr/.style={-{Stealth[length=1.8mm]}}]
+\node[aux] (cc) at (0,-6) {\hyperref[lem:split]{Splitting with\\central powers}};
+\node[aux] (az) at (-2.25,-7.5) {\hyperref[lem:Az]{Matrix fibers}};
+\node[aux] (rad) at (2.25,-7.5) {\hyperref[lem:rad]{Cyclic fibers}};
+\node[extnode] (br) at (-4.5,-9) {Brauer theory\\\cite{GS,Poonen}};
+\node[extnode] (cheb) at (4.5,-9) {Chebotarev\\\cite{Neukirch,Rosen}};
+\node[main] (c) at (0,-9) {\hyperref[pf:C]{Fixed powers}};
+\foreach \i/\j in {cc/az,cc/rad,az/c,rad/c,br/c,cheb/c}
+\draw[arr] (\i)--(\j);
+\node[aux] (two) at (0,-10.6) {\hyperref[prop:two]{Characteristic $2$}};
+\node[main] (dd) at (-3.1,-12.1) {\hyperref[pf:odd]{Index threshold}};
+\node[main] (ff) at (3.1,-12.1) {\hyperref[thm:fibertarget]{Target fibers}};
+\draw[arr] (two)--(dd);
+\draw[arr] (two)--(ff);
+\draw[arr] (br.south)--(-4.5,-11.1)--(dd.north west);
+\draw[arr] (c.south east)--(3.1,-9.9)--(ff.north);
+\end{tikzpicture}
+\end{center}
+For central simple targets the norm and fiber arguments combine with the module test of Lemma~\ref{lem:target} and the cyclic algebra construction of Theorem~\ref{thm:realize}. The factor $\operatorname{ind}(A_E)$ in the cyclic case explains the failure of the local test in the quaternion example.
+
+\section{Systems and their size sets}
+
+For a system on $2$ generators, condition $(*)$ means that after an affine change over the algebraic closure, some linear combination of the relations has the form $XY=c$ or $Y=X^2$. Both cases impose triangularity. The scalar locus is the common zero scheme of the abelianized polynomials. We start with an observation valid for any number of variables. For a scalar locus $C$ over $F$, let $M_F(C)$ be the submonoid of $\mathbb N_0$ generated by the degrees of its closed points.
+
+{\samepage
+\begin{lemma}\label{lem:triang}
+If over an algebraic closure every finite matrix solution is simultaneously triangularizable, the size set with zero adjoined is $M_F(C)$. In $2$ variables condition $(*)$ implies this conclusion over $F$ and over every extension.
+\end{lemma}
+\par}
+
+\begin{proof}
+After triangularization, the $2$-sided ideal generated by commutators in the image algebra consists of strictly upper triangular matrices. Its $n$th power vanishes in size $n$, hence also before extension of scalars. It therefore kills every composition factor. Simple modules of a commutative finite-dimensional algebra are its residue fields, giving the required decomposition into degrees. Conversely every closed point gives a matricial point by the regular action of its residue field, and we take direct sums.
+
+For $Y=X^2$ or $XY=c\ne0$ the $2$ matrices commute. For $XY=0$, the image of $Y$ is invariant under both generators. If it is nonzero and proper, use induction on the subspace and the quotient. Otherwise one of $X,Y$ vanishes. All arguments remain valid under affine changes and extension to an algebraic closure of a larger field.
+\end{proof}
+
+For a triangularizable system, the local question has thus become a question about the degrees of closed points on a plane scheme.
+
+{\samepage
+\begin{lemma}\label{lem:degreefour}
+For a common zero scheme $C$ of affine plane polynomials of degree at most $2$ over a global field,
+$$n\in\bigcap_v M_{F_v}(C)-M_F(C)$$
+holds precisely when $C=\operatorname{Spec}K$ for a separable quartic field $K/F$, the algebra $K\otimes_F F_v$ is a product of at least $2$ fields at every place $v$, and $n=2\ (4)$.
+\end{lemma}
+\par}
+
+\begin{proof}
+If there is a common linear factor over $F$, a rational point exists. If there is a common quadratic factor, all the nonzero polynomials are proportional. A single scalar affine quadric has a point over $F$ if it has points everywhere locally, by the homogenization argument in Section~\ref{sec:many}. If it has no rational point and has degree $2$, restriction to a line with nonzero leading term gives a point of degree $2$. In this case all closed points have even degree. Indeed an odd degree point gives an odd degree isotropic extension of the homogenized form, so Lemma~\ref{lem:odd} gives isotropy over $F$. To see the affine conclusion, omit any directions at infinity which are absent from the polynomial, as in Section~\ref{sec:many}. Any other isotropic direction at infinity already gives a rational affine point. The same argument works locally. Zero and constant equations give the immediate cases.
+
+Otherwise the zero scheme has length at most $4$. Indeed, choose one nonconstant polynomial and a linear combination of the others avoiding all its irreducible factors, possible over the infinite field $F$. They have no common geometric component, by faithful base extension of the $0$-dimensional intersection. After homogenizing to their actual degrees there is no common component at infinity either. Plane B\'ezout gives the bound, including multiplicities. Thus in the absence of a rational point the only possible nonempty lists of residue degrees are $2$, $2,2$, $3$ and $4$. Nilpotents do not affect the points.
+
+For clarity, purely inseparable steps in finite extensions of global function fields retain their degrees under completion. For a global function field $K$ of characteristic $p$, one has $[K:K^p]=p$ by comparing the degrees over a rational subfield and its $p$th powers. A local uniformizer $t\in K$ gives a basis $1,t,\ldots,t^{p-1}$ over $K^p$. These elements stay independent over the $p$th powers of the completion by valuations modulo $p$. Thus adjoining a $p$th root of a non-$p$th power still has degree $p$, and one can iterate. Separable steps give the usual product over places.
+
+A quadratic or cubic field stays a field at some completion, by Chebotarev applied to a cycle of full length in the separable case and by the preceding observation otherwise. For $2$ separable quadratics, an element acting nontrivially on both exists in the Galois group of the compositum, including when the fields coincide. An inseparable quadratic causes no further constraint on the choice of place. Consequently in each of the first $3$ lists some place gives the global monoid. The same holds for a nonseparable quartic by first keeping its maximal separable subfield of degree $1$ or $2$ intact.
+
+For a separable quartic, the global monoid is $4\mathbb N_0$. If a local factorization is nontrivial, it contains a factor of degree $1$ or $2$. If all local factorizations are nontrivial, there is still a place with no linear factor. Indeed, the average number of fixed letters in a transitive action is one by counting pairs consisting of a letter and a stabilizer element. The identity fixes $4$, so some element fixes none. Chebotarev realizes this element, necessarily of type $(2,2)$ in the absence of a local field of degree $4$. Thus the intersection is $2\mathbb N_0$. The length bound shows that a quartic point accounts for the entire scheme.
+
+\end{proof}
+
+If the triangularity criterion fails, we examine the pencil of leading quadratic parts. Hu, Mori, Takeda and Wu~\cite{HMTW} classify noncommutative affine pencils of conics over an algebraically closed field of characteristic $0$. Here we ask which matrix sizes occur over a global field, including in positive characteristic.
+
+{\samepage
+\begin{proposition}\label{prop:pencil}
+If $(*)$ fails for a system in $2$ generators, the Hasse principle holds in every size.
+\end{proposition}
+\par}
+
+\begin{proof}
+Use linear combinations to discard redundant equations. A nonzero constant gives inconsistency and an affine linear equation eliminates one generator. The remaining univariate conditions are equivalent to their polynomial gcd, so the \hyperref[pf:many]{Hasse principle for a single equation} suffices. We may assume the leading parts are independent. Let $W\subset M_2(F)$ be their coefficient space in the ordered variables $X,Y$. A rank-one matrix corresponds to a product of linear forms. Over $\bar F$ every rank-one member must be a scalar times a square, and its corresponding equation can have a linear tail only in that same direction. Otherwise $(*)$ holds. Dimension $0$ is vacuous, dimension $1$ is the \hyperref[pf:many]{Hasse principle for a single equation}, and dimension $4$ is impossible. We discuss the remaining dimensions.
+
+\smallskip\noindent
+\emph{$2$ leading parts, distinct singular lines.} The pencil has nonzero determinant polynomial. Otherwise $2$ independent members would be squares of independent forms, whose sum has rank $2$. When its $2$ zeros on the projective line are distinct, they are defined over $F$ or are conjugate over a separable quadratic extension. In the first case take the corresponding directions as coordinates. The system is $P(X)=Q(Y)=0$ for $2$ monic quadratic polynomials. Independent companion matrices give all even sizes. An odd size is possible exactly when both polynomials have roots, since an irreducible quadratic forces even dimension. The scalar criterion obeys the Hasse principle by the \hyperref[pf:many]{Hasse principle for a single equation} in one variable.
+
+For conjugate directions over $L/F$, write the $2$ equations $P(U)=0$ and $P^\sigma(V)=0$ with $V=U^\sigma$ as linear forms. The same even-size construction uses the companion matrix of $P$ and its conjugate. The inverse change of generators is then fixed by $\sigma$. An odd size is possible exactly when $P$ has a root in $L$. Local odd sizes imply a root at every place of $L$, hence a global one by the same univariate result over $L$.
+
+\smallskip\noindent
+\emph{A rational double line.} Choose coordinates with the unique singular direction $X^2$. Tangency forces the coefficient of $Y^2$ in the other leading part to vanish, and the other $2$ cross coefficients must be nonzero. The equations have the form
+$$P(X)=0,\qquad aXY+bYX+eY=L(X),\qquad ab\ne0$$
+with $P$ monic quadratic and $L$ affine linear. Put $D(t)=(a+b)t+e$. If $P$ is separable, decompose over a splitting field. On the diagonal block for each occurring eigenvalue $x$ one needs $D(x)Y_{xx}=L(x)I$. Thus the usable irreducible factors are precisely those for which $D(x)\ne0$ or $L(x)=0$ on the roots. Each such factor supplies a solution in its degree by taking $Y$ in the residue field. Usability persists over every extension, so the criterion is local-global as for a polynomial of degree at most $2$.
+
+If $P=(t-x)^2$ over $F$, put $X=xI+N$. A scalar solution works in all sizes. Otherwise $D(x)=0$ and
+$$N^2=0,\qquad aNY+bYN=hI+jN,\qquad h\ne0$$
+Multiplying on either side by $N$ forces $a=b$ since $N\ne0$. Thus if $a\ne b$ no size occurs over any extension. Assume henceforth that $a=b$, necessarily nonzero since $h\ne0$. The equation then makes $\ker N=\operatorname{im}N$ by applying it to vectors in the kernel. Precisely the even sizes occur, using $N=E_{12}$ and $Y=(hE_{21}+jE_{22})/a$ in size $2$. Finally, if $P$ is irreducible inseparable, $D$ invertible modulo $P$ again supplies a companion solution. Otherwise $D=0$, so the second equation is $a[X,Y]=L(X)$ in characteristic $2$. For $X$ the companion of $t^2-c$, $[X,E_{12}]=I$ and $[X,E_{11}]=X$, with ones on the subdiagonal of $X$. Odd sizes are impossible, even locally, as shown in Lemma~\ref{lem:degreefour}.
+
+\smallskip\noindent
+\emph{A nonrational double line.} This occurs only in characteristic $2$. Over the algebraic closure the $2$-dimensional pencil has just one square direction with multiplicity $2$. To justify the use of symmetric coordinates here, write its rank-one point as $M+tN$ in an $F$-basis, where $t^2$ lies in $F$ but $t$ does not. Symmetry of $M+tN$ forces symmetry of both members. Their diagonal pairs span a line, since the polar form of the determinant on the symmetric matrices is the determinant of the $2$ diagonal pairs. After normalization the leading parts are $X^2+dY^2$ and $[X,Y]$, with $d$ nonsquare. Put $t^2=d$. The tail in the linear combination with leading part $(X+tY)^2$ must be parallel to $X+tY$. Comparing coefficients of $1,t$ gives
+$$X^2+dY^2+AX+dCY=bI,\qquad [X,Y]+CX+AY=hI$$
+Trace gives a scalar solution in every odd size. If $(A,C)\ne(0,0)$, the scalar linear equation reduces the first equation to a quadratic with leading coefficient $A^2+dC^2\ne0$. Companion matrices supply size $2$, and scalar existence is local-global. If $A=C=0$, use $X=E_{21}+bE_{12}$ and $Y=hE_{12}$ in size $2$. A scalar solution requires $h=0$ and then reduces to one equation.
+
+\smallskip\noindent
+\emph{$3$ leading parts.} Write $W$ as the kernel of a linear functional on $M_2$. For every nonzero column $x$, some nonzero $y$ gives $xy^t\in W$. It must have $y$ parallel to $x$. Thus $W$ contains every square and equals the symmetric subspace. The tail condition on $(X+tY)^2$, by comparing coefficients in $t$, gives equations
+$$X^2+aX=bI,\qquad Y^2+cY=dI,\qquad XY+YX+cX+aY=eI$$
+In characteristic different from $2$ translate to remove $a,c$. The result is the Clifford algebra of a binary form. After diagonalization the generators anticommute and their squares are scalars. If both are nonzero this is a quaternion algebra. If either vanishes the corresponding generator spans, together with its product with the other, a square-zero ideal. Simple modules then reduce to a univariate quadratic.
+
+In characteristic $2$, if $(a,c)\ne(0,0)$, a change of basis gives $a=1,c=0$ because the linear coefficient for a direction $(u,v)$ is $au+cv$. Translating $Y$ removes $e$. We obtain $X^2+X=bI$, $Y^2=d'I$, $XY+YX=Y$. For $d'\ne0$ this is the characteristic-$2$ quaternion algebra, and for $d'=0$ the same square-zero argument applies. If $a=c=0$ but $e\ne0$, the relations $X^2=bI,Y^2=dI,XY+YX=eI$ define a central simple algebra of degree $2$. Indeed the relations span at most $4$ monomials, and over an algebraic closure the pair $X=\sqrt b I+E_{12}$, $Y=\sqrt d I+eE_{21}$ generates $M_2$. For the characteristic-$2$ quaternion above, after splitting $t^2+t-b$ use diagonal $X$ with its distinct roots and the weighted swap $Y$. This likewise proves central simplicity. In all central simple cases apply Lemma~\ref{lem:target} and the local-global index formula. For square-zero ideals use composition factors and direct sums as in Lemma~\ref{lem:triang}. Finally when $a=c=e=0$ in characteristic $2$, the algebra is commutative and has just one residue field $F(\sqrt b,\sqrt d)$, whose degree is unchanged at every place by Lemma~\ref{lem:degreefour}.
+\end{proof}
+
+We collect the sizes from Proposition~\ref{prop:pencil} for $2$ or $3$ independent leading parts. In the cases where size $2$ always occurs and odd size forces a scalar point, the answer is
+$$S=\begin{cases}\mathbb N&\text{if a scalar point exists}\\2\mathbb N&\text{otherwise}\end{cases}$$
+For a rational double line and separable $P$, let $U$ consist of the positive sums of degrees of usable irreducible factors of $P$, allowing repetitions. Thus $U=\mathbb N$ for a usable linear factor, $U=2\mathbb N$ for a usable irreducible quadratic and $U=\emptyset$ if no factor is usable. Write $Q$ for the central simple algebra in the case of $3$ leading parts.
+
+{\samepage
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|c|}\hline
+Leading parts & Case & Sizes \\ \hline
+$2$ distinct singular lines & Rational or conjugate & $S$ \\ \hline
+Rational double line & $P$ separable & $U$ \\
+ & $P=(t-x)^2$, scalar point & $\mathbb N$ \\
+ & $P=(t-x)^2$, no scalar point, $a=b$ & $2\mathbb N$ \\
+ & $P=(t-x)^2$, no scalar point, $a\ne b$ & $\emptyset$ \\
+ & $P$ irreducible inseparable & $2\mathbb N$ \\ \hline
+Nonrational double line & Characteristic $2$ & $S$ \\ \hline
+$3$ independent parts & Central simple algebra & $2\operatorname{ind}(Q)\mathbb N$ \\
+ & Remaining cases & $S$ \\ \hline
+\end{tabular}
+\end{center}
+\par}
+
+In the last row the purely inseparable residue field $F(\sqrt b,\sqrt d)$ has degree at most $2$, since $[F:F^2]=2$ for a global field of characteristic $2$. The program \texttt{pencils.py} checks the possible leading parts over small finite fields. A nonrational double line requires an imperfect field.
+
+{\samepage
+\begin{theorem}\label{pf:E}
+For a finite system of affine quadratic relations in $2$ free generators over a global field $F$, the Hasse principle in size $n$ fails exactly when condition $(*)$ holds, $C=\operatorname{Spec}K$ for a separable quartic field $K/F$ split into at least $2$ factors at every completion, and $n=2\ (4)$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Under condition $(*)$, Lemma~\ref{lem:triang} identifies the global and local monoids with those of the scalar locus. Lemma~\ref{lem:degreefour} gives precisely the stated exceptions. In the absence of $(*)$, Proposition~\ref{prop:pencil} gives the Hasse principle in every size.
+\end{proof}
+
+The condition on the completions has a finite test. The $2$ groups involved also occur in the study of everywhere locally reducible polynomials by Guralnick, Schacher and Sonn~\cite{GSS}.
+
+{\samepage
+\begin{corollary}\label{cor:quartic}
+Let $K/F$ be a separable quartic field extension of a global field. Let $G\subset S_4$ be the Galois group of its normal closure, acting on the $4$ embeddings of $K$. Then $K\otimes_F F_v$ is a product of at least $2$ fields at every place if and only if
+\begin{enumerate}
+\item $G=\mathbb Z_2^2$ or $G=A_4$.
+\item At each finite place ramified in the normal closure the decomposition group is intransitive.
+\end{enumerate}
+For $G=A_4$ the second condition holds whenever every nontrivial inertia group at a finite place has order $3$.
+\end{corollary}
+\par}
+
+\begin{proof}
+The degrees of the local factors are the orbit lengths of a decomposition group on the $4$ embeddings. At an unramified place the group is generated by a Frobenius element. By Chebotarev each conjugacy class occurs, so the local condition excludes $4$-cycles. Among the transitive subgroups of $S_4$ this leaves just the Klein group and $A_4$. Indeed the other possibilities are the cyclic group of order $4$, the dihedral group of order $8$ and $S_4$ itself.
+
+Conversely, in either of the $2$ remaining groups a cyclic subgroup is intransitive. This accounts for all unramified places and all archimedean places. At a ramified place the decomposition group normalizes inertia. A subgroup of order $3$ in $A_4$ fixes a unique letter, so its normalizer fixes that letter as well.
+\end{proof}
+
+For the Klein group take the system over $\mathbb Q$ given by
+$$Y=X^2,\qquad Y^2-60Y+16I=0$$
+Eliminating $Y$ gives the polynomial $t^4-60t^2+16$. A root is $\sqrt{13}+\sqrt{17}$, and both square roots can be recovered using its inverse and the difference of their squares. The field is therefore biquadratic. Only $2,13,17$ can ramify. At $2$ and $13$ the number $17$ is a square, and at $17$ the number $13$ is a square. Thus all the decomposition groups at these places have order at most $2$.
+
+For $A_4$ take instead
+$$Y=X^2,\qquad Y^2-XY-7Y+2X+9I=0$$
+This gives $P(t)=t^4-t^3-7t^2+2t+9$. It has no rational root, and modulo $2$ it factors as $(t+1)(t^3+t+1)$ with irreducible cubic. This excludes a product of $2$ quadratics, so $P$ is irreducible. Its discriminant is $163^2$. Thus the group is contained in $A_4$ and contains a $3$-cycle by the factorization at $2$. Transitivity forces its order to be divisible by $4$, giving $A_4$. At the only possible ramified prime we have
+$$P(t)=(t-56)(t-36)^3\quad\text{over }\mathbb F_{163}$$
+The simple root $56$ lifts by Hensel's lemma, so the decomposition group fixes a letter. In both examples the global sizes are $4\mathbb N$ and the common local sizes are $2\mathbb N$. The program \texttt{quartic\_groups.py} checks the subgroup list and the second example.
+
+In fact examples of this $2$-equation type exist over every global field. By~\cite{GSS} choose an irreducible monic quartic which factors everywhere locally. For $P(t)=t^4+at^3+bt^2+ct+d$, take $Y=X^2$ and $Y^2+aXY+bY+cX+dI=0$. This has scalar algebra $F[t]/(P)$, and the quartic is separable by the inseparability argument of Lemma~\ref{lem:degreefour}.
+
+A third generator allows an obstruction even in odd sizes. We obtain one by realizing a quartic curve.
+
+{\samepage
+\begin{proposition}[A quartic curve in $3$ generators]
+Let $F$ have characteristic different from $2$ and let $R$ be a quadratic polynomial such that $R(x^2)$ is squarefree of degree $4$. For the system
+$$Z=X^2,\qquad Y^2=R(Z)$$
+all even sizes occur. Each odd size at least $3$ occurs exactly when the smooth projective model of $y^2=R(x^2)$ has an $F$-point. Size $1$ requires an affine $F$-point.
+\end{proposition}
+\par}
+
+\begin{proof}
+Take $X=Z=0$ and use a companion matrix for $Y^2=R(0)$ to get size $2$. In any solution $Y^2$ commutes with all $3$ generators, since it equals $R(X^2)$ and $Z=X^2$. Given an odd-size solution, pass to a composition factor of odd dimension and consider the central operator $Y^2$. By Schur's lemma its action generates a field $K$ of odd degree over $F$, and we denote its value by $t\in K$. On this factor the $K$-dimension is odd. The equation $Y^2=tI$ implies $t$ is a square in $K$. The matrix $X$ satisfies $R(X^2)=tI$. Its characteristic polynomial has an irreducible factor of odd degree over $K$, and a root $x$ of that factor satisfies $R(x^2)=t$. Therefore the affine curve has a point over an odd degree extension of $F$.
+
+The smooth projective model has genus one by the double cover of the projective line with $4$ simple branch points. It has an $F$-divisor of degree $2$ from a fiber. The point of odd degree supplies an $F$-divisor of odd degree by pushforward, hence there is an $F$-divisor of degree $1$. Riemann-Roch gives an effective such divisor and hence an $F$-point. Conversely suppose there is a rational point at infinity $P$. Both points at infinity are then rational, being the $2$ points of an unramified fiber of degree $2$. For each $n\ge 3$ Riemann-Roch gives a function with sole pole of order exactly $n$ at $P$. Subtract a constant so it does not vanish at the other point at infinity. Its zeros give an effective affine divisor of degree $n$, hence a size $n$ solution by taking direct sums of the residue field actions with the indicated multiplicities. An affine point gives every size directly.
+\end{proof}
+
+Take $F=\mathbb Q$ and $R(z)=(z^2-17)/2$. The Lind-Reichardt curve $2y^2=x^4-17$ has affine points in every completion and no rational point~\cite{Reichardt}. In passing from the usual projective statement to the affine one, use that a smooth local point has infinitely many local neighbors, and that $1/2$ is not a square in $\mathbb Q$, so neither point at infinity is rational. Thus the local sizes are all of $\mathbb N$ at every place and the global sizes are exactly $2\mathbb N$. The proof allows arbitrary matrices even though the local witnesses can be scalar. In particular $2$ is the least number of quadratic equations allowing a failure, and $3$ is the least number of generators allowing one in odd size.
+
+\section{Prescribing the size sets}
+
+What restrictions remain when the numbers of generators and equations are both arbitrary? Consider first a system of independent equations in disjoint sets of variables. Its size set is the intersection of the individual size sets, so the \hyperref[pf:many]{Hasse principle for a single equation} applies. The same holds if an invertible affine change of generators and invertible row operations over the ground field put the system in this form.
+
+For finite dimensional coordinate algebras a module calculation gives a test for all sizes at once, even for relations of higher degree.
+
+{\samepage
+\begin{theorem}\label{thm:semigroups}
+Let the coordinate algebra $R=A(\mathcal R)=F\langle x_1,\ldots,x_N\rangle/(\mathcal R)$ be finite dimensional with $R/\operatorname{rad}R=\prod_i B_i$, where $B_i$ is central simple of degree $b_i$ over a finite extension $K_i/F$. Fix a central division algebra $D/F$ of degree $d$. The possible degrees $n=kd$ of targets $M_k(D)$, with zero adjoined, form the additive submonoid generated by
+$$[K_i:F] b_i \operatorname{ind}\big(B_i\otimes_{K_i}(D_{K_i})^{\rm opp}\big)$$
+Over a global field let $S_v$ be generated by the same integers with each $K_i$ replaced by all its completions above $v$ and $D$ by $D_v=D\otimes_F F_v$. For the local division representative the degree monoid is $S_v$. For the actual targets $M_k(D_v)$ the degree monoid is
+$$S_v\cap d\mathbb N_0$$
+with zero adjoined as before. When the semisimple quotient is one central simple algebra over $F$, the Hasse principle holds in every degree $n=kd$ for these targets.
+\end{theorem}
+\par}
+
+\begin{proof}
+As in Lemma~\ref{lem:target} one needs a module of $F$-dimension $nd$ over $R\otimes_F D^{\rm opp}$. The radical tensored with the second factor is nilpotent and the resulting quotient is a product of simple algebras. Each simple dimension is the displayed integer times $d$, and composition series and direct sums give both implications. Over completions the extensions decompose into fields as described in Lemma~\ref{lem:degreefour}. Replacing $D$ by the local division representative gives $S_v$ by the same argument. The algebra $D_v$ is a matrix algebra of size $d/\operatorname{ind}D_v$ over this representative. Hence the actual localizations are exactly the targets of degrees in $d\mathbb N$, which gives the intersection. Equivalently a right $D_v$-module of dimension $kd^2$ over $F_v$ is free of rank $k$. In the last assertion take the least common multiple of the indices of a single Brauer class.
+\end{proof}
+
+Indeed, if $D_v=M_r(\Delta)$ with $\Delta$ division of degree $e$, then $d=re$. A target $M_j(\Delta)$ is of the form $M_k(D_v)$ precisely when $r$ divides $j$, or equivalently when $d$ divides $je$.
+
+For example, take $R=F$, a quaternion division algebra $D$ and a split place $v$. The local generator is $1$, but $M_k(D_v)=M_{2k}(F_v)$ has even degree for every $k$.
+
+Only finitely many distinct local tests are required. Outside the ramification of the algebras and the normal closure of the maximal separable subextensions, the separable residue degrees are the cycle lengths of a common Frobenius element on the sets of embeddings. Multiply each length by the corresponding inseparable degree. All indices in the generator formula are then one. Each conjugacy class occurs by Chebotarev, so one takes one test per class and checks the omitted places separately. For a general central simple target of fixed degree use its global Brauer class and degree throughout.
+
+To prescribe the global and local monoids separately, we need algebras with large simple modules over $F$ but a scalar point at every completion.
+
+{\samepage
+\begin{lemma}\label{lem:localetale}
+For every global field $F$ and every integer $m\ge1$, there is a finite \'etale $F$-algebra $E$ whose field factors all have degree $m$ and which has an $F_v$-factor at every place $v$.
+\end{lemma}
+\par}
+
+\begin{proof}
+For $m=1$ take $E=F$. For $m\ge2$ take $E=U_m$ in Lemma 11.3 of~\cite{series2}. Its field factors have degree $m$, and at every completion it is isomorphic to $V_m\otimes_F F_v$. The factor $F$ of $V_m$ gives the required local factor.
+\end{proof}
+
+{\samepage
+\begin{theorem}\label{pf:F}
+Let $S\subset T$ be nonzero additive submonoids of $\mathbb N_0$. Over any global field $F$ we can realize $S$ globally and $T$ at every completion, with zero adjoined in both cases, by one quadratic system with finite dimensional separable coordinate algebra.
+\end{theorem}
+\par}
+
+\begin{proof}
+Every nonzero submonoid of $\mathbb N_0$ is finitely generated. Take its least positive member and the least member of each populated residue class modulo that integer. Choose positive generating sets $s_i$ of $S$ and $t_j$ of $T$. Take any positive $m\in S$ and let $E$ be as in Lemma~\ref{lem:localetale}. Form
+$$R=\prod_i M_{s_i}(F)\ \times\ \prod_j M_{t_j}(E)$$
+Its simple module dimensions over $F$ are $s_i$ and $m t_j$, all in $S$. Over $F_v$ they are $s_i$ and positive integer multiples of $t_j$, including every $t_j$ itself. This gives $S$ and $T$ by Theorem~\ref{thm:semigroups}. To realize $R$ by quadratic equations choose a basis $e_1=1,e_2,\ldots,e_b$ and impose $X_iX_j=\sum_k c_{ij}^k X_k$ using the multiplication constants, with $X_1=I$. These relations reduce every word to the span of the basis and the evaluation onto $R$ proves equality.
+\end{proof}
+
+For instance $S=m\mathbb N_0$, $T=\mathbb N_0$ means there are local scalar points everywhere while the first positive global size can be arbitrarily large. For $m>1$ one may even take $R=E$ in this example. The number of variables and relations in this realization grows with the algebra. No bounded-presentation assertion is intended.
+
+{\samepage
+\begin{corollary}[$2$ variables with variable degree]
+Every such pair $S\subset T$ of nonzero additive submonoids of $\mathbb N_0$ is realizable in just $2$ noncommuting variables if the degree of the relations is allowed to vary.
+\end{corollary}
+\par}
+
+\begin{proof}
+In fact every finite-dimensional separable algebra $R$ over an infinite field has $2$ generators. Over an algebraic closure, write the algebra as a product of matrix algebras. Choose one diagonal element with all diagonal entries distinct across the entire product and a second element whose entries in every block are all one. Interpolation in the first element gives every diagonal matrix unit supported in a single factor. Sandwiching the second element gives all matrix units there. Thus for some list of $\dim R$ words the determinant of the word coordinates in a fixed $F$-basis of $R$ is a nonzero polynomial in the coordinates of $2$ elements. It is nonzero somewhere over $F$. Choose a basis of words including the empty word. Impose the relations writing each such word times either generator on the right in this basis. Induction on word length shows that the presentation has dimension at most $\dim R$, and the map onto $R$ proves equality. Apply this to the algebra just constructed.
+\end{proof}
+
+\section{Computational checks}
+
+\begingroup
+\setlength{\parskip}{3pt}
+
+The programs and reference outputs are available on the authors' GitHub pages (\href{https://github.com/teobanica}{teobanica} and \href{https://github.com/sapinedamo}{sapinedamo}). From the directory \texttt{code160}, run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. The program uses only the standard library and compares each output with its reference file, ignoring whitespace. The file \texttt{checks.txt} gives the expected output. The file \texttt{README.md} lists the programs and their reference files.
+
+For Lemma~\ref{lem:rotation} and Theorem~\ref{th:rotation}, \texttt{gramcheck.py} enumerates $NC_2(2k)$ for $1\le k\le6$. It counts loops, rotates the diagrams and checks the sign change for opposite loop values. It verifies Example~\ref{ex:signs} over the integers. For each $q\ne0,1$ in $\mathbb F_p$ with $p=3,5,7,11,13,31$ it compares the ranks at $\delta$ and $-\delta$ by elimination. All $348$ comparisons agree. Of the $58$ choices of $(p,q)$, $39$ have a first singular matrix in range. The kernel is a line in each case, with rotation sign $-1$ in $14$ cases and $+1$ in $25$. These tests concern the diagrams, independently of scalar solubility.
+
+For $p=17,29,43$, \texttt{rotation.py} takes the $44$ pairs $(p,q)$ with $q\in\mathbb F_p$ different from $0,1,-1$ and $d=\operatorname{ord}(q^2)\le8$. It computes the kernel at $k=d-1$ and compares the rotation sign with reversal of the cup coefficients. In each case their sum vanishes exactly for sign $-1$.
+
+For Theorem~\ref{th:powers}, \texttt{cups.py} takes $c=1$ and $q$ of orders $3,3,5,7,9$ in the fields of sizes $4,7,11,29,19$ respectively. It forms the tensor words, checks the adjacent cap equations and computes all $22$ images of the basis vectors under the cup maps. Reduction by $VU=qUV+1-q$ verifies that these images multiply to zero and that the $2$ pure powers commute with both generators in each example.
+
+For Lemma~\ref{lem:three}, \texttt{three\_directions.py} constructs size $3$ points for $557$ sampled equations over $\mathbb Q$, with $\phi=0$ in $159$ cases and $\phi\ne0$ in $398$. In the last case of Theorem~\ref{thm:many} it checks all $14464$ choices of the $5$ coefficients of $aX^2+bY^2+PXY+\lambda[X,Z]=hI$ with $P\lambda\ne0$ over the fields of orders $2,3,5,7$.
+
+For Lemma~\ref{lem:symroot}, \texttt{symmetric.py} tests $2394$ quadruples with coefficients from $-3$ to $3$ and nonzero pure part. After a change of basis over $\mathbb Q$ it checks the symmetry and square by exact integer arithmetic with denominators cleared.
+
+For Lemma~\ref{lem:twoplanes}, Proposition~\ref{prop:weighted} and Theorem~\ref{thm:finishsym}, \texttt{planes.py} starts with pairs of nonzero vectors in $\{-1,0,1\}^3$. It checks the $2$ intersecting planes, the change of Gram matrix, the diagonal levels and the skew correction in $520$ rational examples.
+
+For Theorem~\ref{thm:symtwo} the same program tests the row sums and alternating corrections over $\mathbb F_4$. It varies $a,b$ freely, takes $c,e,h\ne0$, and tests all $4$ multiples of $T^2$ for the free entry, including zero as used in the proof. For all $432$ choices with $Z_{12}=0$ it also computes $Z_2e_1$ and $Z_2^2e_1$ directly and verifies that the cyclic determinant is $(c/e)^3$. The $4^2\cdot3^3=432$ choices of $a,b,c,e,h$ give the following counts when we vary the free entry and then $T$
+$$
+\begin{array}{|l|r|r|}\hline
+\text{Test over }\mathbb F_4 & \text{Cases tested} & \text{Cases satisfying the test}\\ \hline
+Z_{12}=0,\ e_1\text{ cyclic for }Z_2 &432&432\\
+\text{Commutator map for }Z_2\text{ of rank }3&1728&1296\\
+\text{Correction with diagonal }H&6912&6912\\
+\text{Correction with regular }H=X+Y+Z&6912&6381\\ \hline
+\end{array}
+$$
+In the last row we count only the choices for which the minimal polynomial of $H$ has degree $3$. These are finite identity checks. The ramification argument and the odd-size exclusions are proved separately.
+
+For the rational matricial point of size $3$ in Section 8, \texttt{conics\_check.py} substitutes the $2$ matrices in $-X^2-3Y^2-[X,Y]=I_3$. Arithmetic in $\mathbb Q(\sqrt{-3})$ gives $U^3=V^3=0$. Row reduction on the words of length at most $4$ gives rank $9$, so the $2$ matrices generate $M_3(\mathbb Q)$.
+
+For Lemma~\ref{lem:shift} and Theorem~\ref{pf:C}, \texttt{shift\_descent.py} descends the shift for $36$ conics over prime fields of orders $5,11,13,17,19,29,37,41$. Here $c=2$ and $\ell=3,5,7,9$. It checks the equation, the vanishing of the central powers and generation of $M_\ell(F)$. In the $860$ fibers on the discriminant in these examples, it uses formal roots of $T^\ell=u$ to check equality of the Frobenius orbit lengths, including when there is no root in $L$.
+
+For Proposition~\ref{prop:pencil}, \texttt{pencils.py} enumerates the $1920$ nonzero proper subspaces of $M_2(F)$ over the fields of orders $2,3,4,5$. It tests the rank-one lines over the quadratic extension and classifies the leading spaces when all such lines are symmetric. This test concerns only the leading terms.
+
+For Corollary~\ref{cor:quartic}, \texttt{quartic\_groups.py} enumerates the $30$ subgroups of $S_4$ and finds the transitive ones without $4$-cycles. For the $A_4$ example it verifies irreducibility, the discriminant, the $4$ real roots and the simple root modulo $163$. Among the other primes below $20000$ the factor degrees are $1+1+1+1$, $1+3$ and $2+2$ in $186$, $1506$ and $569$ cases respectively.
+
+\endgroup
+
+\begingroup\small
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\interlinepenalty=10000
+\setlength{\itemsep}{2.5pt}
+\raggedright
+
+\bibitem{Arala} N. Arala, J.R. Getz, J. Hou, C.-H. Hsu, H. Li and V.Y. Wang, A nonabelian circle method, \href{https://arxiv.org/abs/2407.11804}{\mbox{arXiv:2407.11804}} (2024).
+
+\bibitem{Back} E. Backelin, Endomorphisms of quantized Weyl algebras, \emph{Lett. Math. Phys.} \textbf{97} (2011), 317-338.
+
+\bibitem{series2} T. Banica and S. Pineda Montoya, Arithmetic easiness II: integral rigidity of quantum groups, preprint (2026).
+
+\bibitem{BS} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+
+\bibitem{Bav} V.V. Bavula, Classifications of prime ideals and simple modules of the quantum Weyl algebra $A_1(q)$ ($q$ is a root of unity), \emph{J. Algebra Appl.} \textbf{25} (2026), 2650248.
+
+\bibitem{Bender} E.A. Bender, The dimensions of symmetric matrices with a given minimum polynomial, \emph{Linear Algebra Appl.} \textbf{3} (1970), 115-123.
+
+\bibitem{Berhuy} G. Berhuy, Minimal and characteristic polynomials of symmetric matrices in characteristic two, \emph{J. Algebra} \textbf{593} (2022), 525-549.
+
+\bibitem{bic} J. Bichon, The representation category of the quantum group of a non-degenerate bilinear form, \emph{Comm. Algebra} \textbf{31} (2003), 4831-4851.
+
+\bibitem{CGJ} N. Cooney, I. Ganev and D. Jordan, Quantum Weyl algebras and reflection equation algebras at a root of unity, \emph{J. Pure Appl. Algebra} \textbf{224} (2020), 106440.
+
+\bibitem{DFGG} P. Di Francesco, O. Golinelli and E. Guitter, Meanders and the Temperley-Lieb algebra, \emph{Comm. Math. Phys.} \textbf{186} (1997), 1-59.
+
+\bibitem{DVL} M. Dubois-Violette and G. Launer, The quantum group of a non-degenerate bilinear form, \emph{Phys. Lett. B} \textbf{245} (1990), 175-177.
+
+\bibitem{Elias} B. Elias, The two-color Soergel calculus, \emph{Compos. Math.} \textbf{152} (2016), 327-398.
+
+\bibitem{fba} C. Fable and T. Banica, Noncommutative curves and surfaces in small degree, \href{https://hexagonmath.org/pdf/2611.00818}{\mbox{Hexagon 2611.00818}} (2026).
+
+\bibitem{GS} P. Gille and T. Szamuely, Central Simple Algebras and Galois Cohomology, Cambridge University Press (2006).
+
+\bibitem{GSS} R. Guralnick, M.M. Schacher and J. Sonn, Irreducible polynomials which are locally reducible everywhere, \emph{Proc. Amer. Math. Soc.} \textbf{133} (2005), 3171-3177.
+
+\bibitem{Hazi} A. Hazi, Existence and rotatability of the two-colored Jones-Wenzl projector, \emph{Bull. Lond. Math. Soc.} \textbf{56} (2024), 1095-1113.
+
+\bibitem{HMTW} H. Hu, I. Mori, K. Takeda and W. Wu, Noncommutative affine pencils of conics, \emph{J. Aust. Math. Soc.} (2026), 1-22.
+
+\bibitem{KP} P. Kondratowicz and P. Podle\'s, On representation theory of quantum $SL_q(2)$ groups at roots of unity, \emph{Banach Center Publ.} \textbf{40} (1997), 223-248.
+
+\bibitem{Lusztig} G. Lusztig, Quantum groups at roots of $1$, \emph{Geom. Dedicata} \textbf{35} (1990), 89-114.
+
+\bibitem{Neukirch} J. Neukirch, Algebraic Number Theory, Grundlehren Math. Wiss. \textbf{322}, Springer (1999).
+
+\bibitem{OB} C. Opus and T. Banica, Easiness over characteristic zero fields, \href{https://hexagonmath.org/pdf/2611.00831}{\mbox{Hexagon 2611.00831}} (2026).
+
+\bibitem{Poonen} B. Poonen, Rational Points on Varieties, Grad. Stud. Math. \textbf{186}, AMS (2017).
+
+\bibitem{Reichardt} H. Reichardt, Einige im Kleinen \"uberall l\"osbare, im Grossen unl\"osbare diophantische Gleichungen, \emph{J. Reine Angew. Math.} \textbf{184} (1942), 12-18.
+
+\bibitem{Rosen} M. Rosen, Number Theory in Function Fields, Grad. Texts in Math. \textbf{210}, Springer (2002).
+
+\bibitem{SYY} S.-C. Shih, T.-C. Yang and C.-F. Yu, Embeddings of fields into simple algebras over global fields, \emph{Asian J. Math.} \textbf{18} (2014), 365-386.
+
+\bibitem{Voight} J. Voight, Quaternion Algebras, Grad. Texts in Math. \textbf{288}, Springer (2021).
+
+\bibitem{Wenzl} H. Wenzl, On sequences of projections, \emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{9} (1987), 5-9.
+
+\bibitem{Yu} C.-F. Yu, Embeddings of fields into simple algebras: generalizations and applications, \emph{J. Algebra} \textbf{368} (2012), 1-20.
+
+\end{thebibliography}
+\endgroup
+
+\medskip
+\noindent
+\begin{minipage}{\linewidth}
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{minipage}
+\end{document}

@@ -1,0 +1,2 @@
+first singular index k, parity of the order of q, cases: {(1, 'even'): 4, (2, 'even'): 2, (2, 'odd'): 2, (3, 'even'): 4, (6, 'even'): 12, (6, 'odd'): 12, (7, 'even'): 8} rotation is -1 exactly for odd order
+Cup reversal has the same sign. The coefficient sum vanishes exactly for sign -1.

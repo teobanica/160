@@ -1,0 +1,5 @@
+Field size 4 q 2 order 3 cup images 2 central words 2
+Field size 7 q 2 order 3 cup images 2 central words 2
+Field size 11 q 3 order 5 cup images 4 central words 2
+Field size 29 q 16 order 7 cup images 6 central words 2
+Field size 19 q 4 order 9 cup images 8 central words 2

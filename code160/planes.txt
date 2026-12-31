@@ -1,0 +1,5 @@
+Rational plane and radical corrections: 520
+Cyclic first vectors at zero free entry over F_4: 432
+Regular leading coefficients over F_4: 1296
+Diagonal commutator corrections over F_4: 6912
+Mixed regular corrections over F_4: 6381

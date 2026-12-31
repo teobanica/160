@@ -1,0 +1,2 @@
+Lemma 4.1 over Q: phi=0 in 159 cases, phi nonzero in 398 cases, all solved in size 3
+Theorem 4.2, x,y,z over F_p, p=2,3,5,7: all 14464 coefficient choices solved in size 3

@@ -1,0 +1,11 @@
+MATCH gramcheck
+MATCH cups
+MATCH conics_check
+MATCH symmetric
+MATCH planes
+MATCH rotation
+MATCH shift_descent
+MATCH three_directions
+MATCH pencils
+MATCH quartic_groups
+PASS on 10 programs.

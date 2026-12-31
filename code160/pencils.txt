@@ -1,0 +1,40 @@
+q=2
+   dim 1 condition (*) possible 6
+   dim 1 singular lines: 0 rational, 0 conjugate 6
+   dim 1 singular lines: 1 rational, 0 conjugate 3
+   dim 2 condition (*) possible 28
+   dim 2 singular lines: 0 rational, 2 conjugate 1
+   dim 2 singular lines: 1 rational, 0 conjugate 3
+   dim 2 singular lines: 2 rational, 0 conjugate 3
+   dim 3 condition (*) possible 14
+   dim 3 symmetric matrices 1
+q=3
+   dim 1 condition (*) possible 12
+   dim 1 singular lines: 0 rational, 0 conjugate 24
+   dim 1 singular lines: 1 rational, 0 conjugate 4
+   dim 2 condition (*) possible 113
+   dim 2 singular lines: 0 rational, 2 conjugate 3
+   dim 2 singular lines: 1 rational, 0 conjugate 8
+   dim 2 singular lines: 2 rational, 0 conjugate 6
+   dim 3 condition (*) possible 39
+   dim 3 symmetric matrices 1
+q=4
+   dim 1 condition (*) possible 20
+   dim 1 singular lines: 0 rational, 0 conjugate 60
+   dim 1 singular lines: 1 rational, 0 conjugate 5
+   dim 2 condition (*) possible 326
+   dim 2 singular lines: 0 rational, 2 conjugate 6
+   dim 2 singular lines: 1 rational, 0 conjugate 15
+   dim 2 singular lines: 2 rational, 0 conjugate 10
+   dim 3 condition (*) possible 84
+   dim 3 symmetric matrices 1
+q=5
+   dim 1 condition (*) possible 30
+   dim 1 singular lines: 0 rational, 0 conjugate 120
+   dim 1 singular lines: 1 rational, 0 conjugate 6
+   dim 2 condition (*) possible 757
+   dim 2 singular lines: 0 rational, 2 conjugate 10
+   dim 2 singular lines: 1 rational, 0 conjugate 24
+   dim 2 singular lines: 2 rational, 0 conjugate 15
+   dim 3 condition (*) possible 155
+   dim 3 symmetric matrices 1

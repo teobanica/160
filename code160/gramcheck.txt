@@ -1,0 +1,4 @@
+Integer Gram matrix at delta = 1 has rotation sign -1
+Integer Gram matrix at delta = -1 has rotation sign 1
+Prime and parameter pairs: 58 rank comparisons: 348
+First singular matrices: 39 negative signs: 14 positive signs: 25

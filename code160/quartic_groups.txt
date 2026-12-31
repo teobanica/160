@@ -1,0 +1,5 @@
+transitive subgroups of S_4 without 4-cycles, orders: [4, 12]
+discriminant 26569 = 163^2: True
+factorization types, primes below 20000 except 163: {'1+1+1+1': 186, '1+3': 1506, '2+2': 569}
+modulo 163: roots [36, 56] simple: [56]
+real roots: 4
