@@ -1,0 +1,23 @@
+{
+  "title": "Arithmetic easiness III: the Hasse principle for free quadrics",
+  "description": "We prove the Hasse principle for a free quadratic equation at each matrix size over a global field. For free conics we use rotation of noncrossing pairings to detect the least odd size. This release includes the 42-page preprint, LaTeX source, programs and reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Pineda Montoya, Santiago"
+    }
+  ],
+  "keywords": [
+    "Free quadric",
+    "quantum symmetry",
+    "noncrossing pairing",
+    "Hasse principle",
+    "matricial point"
+  ]
+}
